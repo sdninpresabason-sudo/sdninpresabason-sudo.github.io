@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SD Inpres Abason | Cerdas, Berakhlak, Berbudaya</title>
+    <meta name="description" content="Portal resmi SD Inpres Abason, Totikum, Banggai Kepulauan: profil, berita, kalender pendidikan, galeri, dan info SPMB.">
+    <!-- Pratinjau WhatsApp/Facebook: ganti GANTI-DENGAN-DOMAIN dengan alamat website -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:title" content="SD Inpres Abason | Cerdas, Berakhlak, Berbudaya">
+    <meta property="og:description" content="Portal resmi SD Inpres Abason, Totikum, Banggai Kepulauan: profil, berita, kalender pendidikan, galeri, dan info SPMB.">
+    <meta property="og:url" content="https://GANTI-DENGAN-DOMAIN/">
+    <meta property="og:image" content="https://GANTI-DENGAN-DOMAIN/foto/penerimaan-rapor.jpg">
+    <link rel="icon" type="image/png" href="foto/logo.png">
+
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons (CDN) -->
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Animasi mengambang halus */
+        @keyframes floatSoft {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: floatSoft 4s ease-in-out infinite;
+        }
+        .animate-float-delay {
+            animation: floatSoft 5s ease-in-out 1.2s infinite;
+        }
+
+        /* Pola latar belakang titik-titik lembut yang ramah anak */
+        .bg-dots-pattern {
+            background-image: radial-gradient(rgba(2, 132, 199, 0.12) 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased overflow-x-hidden">
+
+    <!-- 1. NAVBAR RESPONSIF -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/90 backdrop-blur-md border-b border-sky-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo SD Inpres Abason -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <img src="foto/logo.png" alt="Logo SD Inpres Abason" class="w-14 h-14 shrink-0">
+                    <div>
+                        <span class="block font-display font-extrabold text-xl text-royalSD-dark leading-tight tracking-tight">SD Inpres Abason</span>
+                        <span class="block text-[11px] font-bold text-skyBrand tracking-wider uppercase">Cerdas, Berakhlak, Berbudaya</span>
+                    </div>
+                </a>
+
+                <!-- Menu Navigasi Desktop -->
+                <nav class="hidden xl:flex items-center gap-5">
+                    <a href="#beranda" class="text-sm font-bold text-skyBrand transition-colors">Beranda</a>
+                    <a href="#profil" class="text-sm font-semibold text-slate-600 hover:text-skyBrand transition-colors">Profil</a>
+                    <a href="#program" class="text-sm font-semibold text-slate-600 hover:text-skyBrand transition-colors">Program</a>
+                    <a href="#berita" class="text-sm font-semibold text-slate-600 hover:text-skyBrand transition-colors">Berita & Kegiatan</a>
+                    <a href="#kalender" class="text-sm font-semibold text-slate-600 hover:text-skyBrand transition-colors">Kalender</a>
+                    <a href="#galeri" class="text-sm font-semibold text-slate-600 hover:text-skyBrand transition-colors">Galeri</a>
+                    <a href="#data" class="text-sm font-semibold text-slate-600 hover:text-skyBrand transition-colors">Data Sekolah</a>
+                    <a href="#kontak" class="text-sm font-semibold text-slate-600 hover:text-skyBrand transition-colors">Kontak</a>
+                </nav>
+
+                <!-- Tombol CTA & Mobile Toggle -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openPPDBModal()" class="hidden sm:inline-flex items-center gap-2 bg-sunGold hover:bg-sunGold-hover text-slate-900 font-extrabold text-sm px-5 py-2.5 rounded-xl shadow-gold hover:-translate-y-0.5 transition-all cursor-pointer">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <span>Info SPMB</span>
+                    </button>
+
+                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="xl:hidden p-2.5 rounded-xl bg-sky-50 text-skyBrand hover:bg-sky-100 transition-colors cursor-pointer">
+                        <i data-lucide="menu" id="menu-icon" class="w-6 h-6">☰</i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Dropdown Mobile -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-white border-t border-sky-100 px-4 pt-3 pb-6 space-y-2 shadow-xl">
+            <a href="#beranda" class="mobile-link block px-4 py-3 rounded-xl font-bold text-skyBrand bg-sky-50">Beranda</a>
+            <a href="#profil" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-slate-600 hover:bg-sky-50 hover:text-skyBrand">Profil</a>
+            <a href="#program" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-slate-600 hover:bg-sky-50 hover:text-skyBrand">Program</a>
+            <a href="#berita" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-slate-600 hover:bg-sky-50 hover:text-skyBrand">Berita & Kegiatan</a>
+            <a href="#kalender" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-slate-600 hover:bg-sky-50 hover:text-skyBrand">Kalender</a>
+            <a href="#galeri" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-slate-600 hover:bg-sky-50 hover:text-skyBrand">Galeri</a>
+            <a href="#data" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-slate-600 hover:bg-sky-50 hover:text-skyBrand">Data Sekolah</a>
+            <a href="#kontak" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-slate-600 hover:bg-sky-50 hover:text-skyBrand">Kontak</a>
+            <div class="pt-2">
+                <button onclick="openPPDBModal(); closeMobileMenu();" class="w-full flex items-center justify-center gap-2 bg-sunGold hover:bg-sunGold-hover text-slate-900 font-extrabold py-3.5 rounded-xl shadow-gold transition-all cursor-pointer">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span>Info SPMB 2027/2028</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section id="beranda" class="relative pt-32 pb-24 lg:pt-40 lg:pb-32 bg-gradient-to-br from-sky-50 via-white to-blue-50 overflow-hidden">
+        <!-- Dekorasi Bentuk Bulat Lembut -->
+        <div class="absolute top-16 -left-24 w-72 h-72 bg-sky-200/40 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 -right-24 w-80 h-80 bg-amber-200/40 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Kolom Kiri: Teks Inspiratif -->
+                <div class="lg:col-span-6 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-200 shadow-sm text-skyBrand text-xs sm:text-sm font-bold">
+                        <span class="w-2.5 h-2.5 rounded-full bg-sunGold animate-pulse"></span>
+                        Selamat Datang di Portal Resmi SD Inpres Abason
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-royalSD-dark leading-[1.15] tracking-tight">
+                        Membangun Generasi <span class="text-skyBrand">Cerdas</span>, <span class="text-sunGold-hover">Berakhlak</span>, dan Berbudaya
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        SD Inpres Abason menghadirkan lingkungan belajar yang aman, ceria, dan ramah anak dengan penerapan Kurikulum Merdeka untuk menumbuhkan potensi unik setiap siswa.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <button onclick="openPPDBModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-royalSD hover:bg-royalSD-dark text-white font-bold px-8 py-4 rounded-2xl shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer">
+                            <i data-lucide="user-plus" class="w-5 h-5"></i>
+                            <span>Formulir Minat SPMB</span>
+                        </button>
+                        <a href="#profil" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white hover:bg-sky-50 text-skyBrand border-2 border-sky-200 font-bold px-8 py-4 rounded-2xl transition-all hover:-translate-y-1">
+                            <i data-lucide="compass" class="w-5 h-5 text-sunGold"></i>
+                            <span>Kenali Kami</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Visual Foto Kegiatan Belajar SD -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative mx-auto max-w-lg lg:max-w-none">
+                        <div class="relative rounded-[2.5rem] overflow-hidden border-8 border-white shadow-2xl aspect-[4/3] bg-sky-100">
+                            <img src="foto/halamanfoto.jpeg"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/800x600/0284c7/FFFFFF?text=Kegiatan+Belajar+SD+Inpres+Abason'"
+                                 alt="Kegiatan Belajar Mengajar SD Inpres Abason"
+                                 class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-royalSD-dark/40 via-transparent to-transparent"></div>
+                        </div>
+
+                        <!-- Badge Mengambang 1 -->
+                        <div class="animate-float absolute -top-5 -left-3 sm:-left-6 bg-white rounded-2xl p-3.5 shadow-xl border border-sky-100 flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-sunGold-light text-sunGold-hover flex items-center justify-center shrink-0">
+                                <i data-lucide="smile" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-extrabold text-royalSD-dark leading-none">Sekolah Ramah Anak</p>
+                                <p class="text-[11px] font-medium text-slate-500 mt-1">Aman & Menyenangkan</p>
+                            </div>
+                        </div>
+
+                        <!-- Badge Mengambang 2 -->
+                        <div class="animate-float-delay absolute -bottom-5 -right-3 sm:-right-6 bg-white rounded-2xl p-3.5 shadow-xl border border-sky-100 flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-skyBrand-light text-skyBrand flex items-center justify-center shrink-0">
+                                <i data-lucide="award" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-extrabold text-royalSD-dark leading-none">Kurikulum Merdeka</p>
+                                <p class="text-[11px] font-medium text-slate-500 mt-1">Aktif & Kreatif</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. STATISTIK SINGKAT (FLOATING CARDS) -->
+    <section class="relative z-20 -mt-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <!-- Stat 1: Siswa Aktif -->
+                <div class="bg-white rounded-3xl p-6 shadow-soft border border-sky-100 text-center hover:-translate-y-1 transition-transform">
+                    <div class="w-12 h-12 rounded-2xl bg-skyBrand-light text-skyBrand flex items-center justify-center mx-auto mb-3">
+                        <i data-lucide="users" class="w-6 h-6"></i>
+                    </div>
+                    <p class="font-display text-3xl sm:text-4xl font-extrabold text-royalSD-dark">60</p>
+                    <p class="text-xs sm:text-sm font-semibold text-slate-500 mt-1">Siswa Aktif</p>
+                </div>
+
+                <!-- Stat 2: Guru & Tendik -->
+                <div class="bg-white rounded-3xl p-6 shadow-soft border border-sky-100 text-center hover:-translate-y-1 transition-transform">
+                    <div class="w-12 h-12 rounded-2xl bg-sunGold-light text-sunGold-hover flex items-center justify-center mx-auto mb-3">
+                        <i data-lucide="user-check" class="w-6 h-6"></i>
+                    </div>
+                    <p class="font-display text-3xl sm:text-4xl font-extrabold text-royalSD-dark">12</p>
+                    <p class="text-xs sm:text-sm font-semibold text-slate-500 mt-1">Guru & Tendik</p>
+                </div>
+
+                <!-- Stat 3: Ekstrakurikuler -->
+                <div class="bg-white rounded-3xl p-6 shadow-soft border border-sky-100 text-center hover:-translate-y-1 transition-transform">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-3">
+                        <i data-lucide="trophy" class="w-6 h-6"></i>
+                    </div>
+                    <p class="font-display text-3xl sm:text-4xl font-extrabold text-royalSD-dark">6</p>
+                    <p class="text-xs sm:text-sm font-semibold text-slate-500 mt-1">Rombongan Belajar</p>
+                </div>
+
+                <!-- Stat 4: Akreditasi -->
+                <div class="bg-white rounded-3xl p-6 shadow-soft border border-sky-100 text-center hover:-translate-y-1 transition-transform">
+                    <div class="w-12 h-12 rounded-2xl bg-royalSD-light text-royalSD flex items-center justify-center mx-auto mb-3">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <p class="font-display text-3xl sm:text-4xl font-extrabold text-royalSD-dark">B</p>
+                    <p class="text-xs sm:text-sm font-semibold text-slate-500 mt-1">Akreditasi (2022)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. TENTANG KAMI / SAMBUTAN KEPALA SEKOLAH -->
+    <section id="profil" class="py-20 lg:py-28 bg-white mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Foto Kepala Sekolah -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-sm">
+                        <div class="absolute -inset-4 bg-gradient-to-tr from-skyBrand/20 to-sunGold/25 rounded-[2.5rem] -rotate-3"></div>
+                        <div class="relative rounded-[2rem] overflow-hidden border-4 border-white shadow-xl aspect-[4/5] bg-slate-100">
+                            <img src="foto/kepala-sekolah.jpg" alt="Rohayati, S.Pd.SD, Kepala SD Inpres Abason" class="w-full h-full object-cover object-top">
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm rounded-2xl p-4 shadow-lg border border-sky-100 text-center">
+                            <h4 class="font-display font-extrabold text-royalSD-dark text-lg">Ibu Rohayati, S.Pd.SD</h4>
+                            <p class="text-xs font-bold text-skyBrand uppercase tracking-wider mt-0.5">Kepala SD Inpres Abason</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Teks Sambutan & Visi Misi -->
+                <div class="lg:col-span-7 space-y-6">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-skyBrand-light text-skyBrand text-xs font-bold uppercase tracking-wider">
+                        <i data-lucide="heart-handshake" class="w-4 h-4"></i> Sambutan Kepala Sekolah
+                    </span>
+
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-royalSD-dark leading-tight">
+                        Mendidik dengan Kasih Sayang untuk Masa Depan Gemilang
+                    </h2>
+
+                    <blockquote class="border-l-4 border-sunGold pl-5 py-1 text-slate-600 text-base sm:text-lg leading-relaxed italic">
+                        "Kami ingin setiap anak di SD Inpres Abason tumbuh beriman, mampu bernalar kritis, dan cakap digital, melalui pembelajaran yang berkesadaran, bermakna, dan menggembirakan."
+                    </blockquote>
+
+                    <p class="text-slate-600 leading-relaxed">SD Inpres Abason hadir melalui Program Sekolah Dasar Inpres untuk membuka akses pendidikan bagi masyarakat Desa Abason di Pulau Peling, dan beroperasi penuh sejak 1978. Kini sekolah menerapkan Kurikulum Merdeka dengan Pembelajaran Mendalam, didukung laboratorium komputer dan kebun sekolah.</p>
+                    <p class="font-bold text-royalSD-dark">Moto: Beriman, Bernalar Kritis, Cakap Digital, Berkarya untuk Negeri.</p>
+
+                    <!-- Kotak Visi & Misi -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
+                        <div class="bg-sky-50/70 rounded-2xl p-5 border border-sky-100">
+                            <div class="flex items-center gap-2.5 text-royalSD-dark font-bold mb-2">
+                                <div class="w-8 h-8 rounded-lg bg-skyBrand text-white flex items-center justify-center">
+                                    <i data-lucide="target" class="w-4 h-4"></i>
+                                </div>
+                                <span>Visi Sekolah</span>
+                            </div>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Terwujudnya Peserta Didik yang Beriman, Cerdas Bernalar Kritis, dan Cakap Digital melalui Pembelajaran Mendalam yang Berkesadaran, Bermakna, dan Menggembirakan.
+                            </p>
+                        </div>
+
+                        <div class="bg-amber-50/70 rounded-2xl p-5 border border-amber-100">
+                            <div class="flex items-center gap-2.5 text-royalSD-dark font-bold mb-2">
+                                <div class="w-8 h-8 rounded-lg bg-sunGold text-slate-900 flex items-center justify-center">
+                                    <i data-lucide="rocket" class="w-4 h-4"></i>
+                                </div>
+                                <span>Misi Sekolah</span>
+                            </div>
+                            <ol class="list-decimal pl-4 space-y-1 text-sm text-slate-600 leading-relaxed"><li>Pembiasaan keagamaan, budi pekerti, dan cinta lingkungan.</li><li>Pembelajaran mendalam yang berkesadaran, bermakna, dan menggembirakan.</li><li>Penalaran kritis, kreativitas, dan kemandirian lewat projek berbasis potensi lokal dan kebun sekolah.</li><li>Kecakapan digital yang etis, aman, dan produktif melalui laboratorium komputer.</li><li>Budaya hidup sehat, aman, dan inklusif serta cinta tanah air.</li><li>Kemitraan dengan orang tua, komite, masyarakat, dan pemangku kepentingan.</li></ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. PROGRAM UNGGULAN & EKSTRAKURIKULER -->
+    <section id="program" class="py-20 lg:py-28 bg-slate-50 border-y border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="inline-block text-skyBrand font-bold text-sm uppercase tracking-wider mb-2">Program & Ekstrakurikuler</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-royalSD-dark tracking-tight">
+                    Belajar Sambil Berkarya & Bermain
+                </h2>
+                <p class="text-slate-600 mt-3 text-base sm:text-lg">
+                    Beragam program intrakurikuler dan ekstrakurikuler dirancang untuk mengasah bakat akademik maupun non-akademik siswa.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Program 1: Literasi & Numerasi -->
+                <div class="group bg-white rounded-3xl p-7 border border-slate-200/80 shadow-card hover:border-skyBrand hover:-translate-y-1.5 transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-sky-100 text-skyBrand flex items-center justify-center mb-5 group-hover:bg-skyBrand group-hover:text-white transition-colors">
+                        <i data-lucide="book-open-check" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-extrabold text-royalSD-dark mb-2.5">Literasi & Numerasi</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Penguatan membaca lewat pojok baca serta belajar berhitung dari benda nyata di sekitar sekolah, seperti Pisang dan Ubi Banggai.
+                    </p>
+                </div>
+
+                <!-- Program 2: Pramuka -->
+                <div class="group bg-white rounded-3xl p-7 border border-slate-200/80 shadow-card hover:border-sunGold hover:-translate-y-1.5 transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-100 text-sunGold-hover flex items-center justify-center mb-5 group-hover:bg-sunGold group-hover:text-slate-900 transition-colors">
+                        <i data-lucide="sprout" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-extrabold text-royalSD-dark mb-2.5">Kebun Sekolah</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Laboratorium hidup untuk projek "Aku Bisa Menanam" dan "Wirausaha Kecilku".
+                    </p>
+                </div>
+
+                <!-- Program 3: Olahraga & Senam -->
+                <div class="group bg-white rounded-3xl p-7 border border-slate-200/80 shadow-card hover:border-emerald-500 hover:-translate-y-1.5 transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-5 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                        <i data-lucide="activity" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-extrabold text-royalSD-dark mb-2.5">Olahraga & Senam Ceria</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Menjaga kebugaran jasmani siswa melalui pelajaran PJOK dan senam bersama.
+                    </p>
+                </div>
+
+                <!-- Program 4: Seni & Budaya -->
+                <div class="group bg-white rounded-3xl p-7 border border-slate-200/80 shadow-card hover:border-pink-500 hover:-translate-y-1.5 transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center mb-5 group-hover:bg-pink-600 group-hover:text-white transition-colors">
+                        <i data-lucide="palette" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-extrabold text-royalSD-dark mb-2.5">Seni & Budaya Daerah</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Wadah kreativitas siswa dan pengenalan budaya lokal.
+                    </p>
+                </div>
+
+                <!-- Program 5: Pembelajaran Digital -->
+                <div class="group bg-white rounded-3xl p-7 border border-slate-200/80 shadow-card hover:border-royalSD hover:-translate-y-1.5 transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-blue-100 text-royalSD flex items-center justify-center mb-5 group-hover:bg-royalSD group-hover:text-white transition-colors">
+                        <i data-lucide="laptop" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-extrabold text-royalSD-dark mb-2.5">Pembelajaran Digital</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Belajar menggunakan teknologi secara etis, aman, dan produktif di laboratorium komputer.
+                    </p>
+                </div>
+
+                <!-- Program 6: Pendidikan Karakter -->
+                <div class="group bg-white rounded-3xl p-7 border border-slate-200/80 shadow-card hover:border-purple-500 hover:-translate-y-1.5 transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center mb-5 group-hover:bg-purple-600 group-hover:text-white transition-colors">
+                        <i data-lucide="heart" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-extrabold text-royalSD-dark mb-2.5">Pendidikan Karakter</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Menanamkan nilai religius, sopan santun, kejujuran, budaya antre, dan kepedulian sosial sesuai 8 Dimensi Profil Lulusan.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. BERITA & PENGUMUMAN TERBARU -->
+    <section id="berita" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="inline-block text-sunGold-hover font-bold text-sm uppercase tracking-wider mb-2">Kabar Sekolah</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-royalSD-dark tracking-tight">Berita & Pengumuman Terbaru</h2>
+                </div>
+                <p class="text-sm text-slate-500 font-medium">Klik artikel untuk membaca informasi lengkap.</p>
+            </div>
+
+            <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+        </div>
+    </section>
+
+    <!-- 7. GALERI KEGIATAN -->
+    <!-- KALENDER PENDIDIKAN -->
+    <section id="kalender" class="py-20 lg:py-28 bg-slate-50 border-t border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-royalSD-dark tracking-tight">Kalender Pendidikan 2026/2027</h2>
+                <p class="text-slate-600 mt-3">Sumber: Dinas Pendidikan dan Kebudayaan Kabupaten Banggai Kepulauan.</p>
+                <a href="kalender-2026-2027.pdf" target="_blank" class="inline-block mt-5 bg-royalSD hover:bg-royalSD-dark text-white font-bold px-6 py-3 rounded-xl">Unduh Kalender (PDF)</a>
+            </div>
+            <div id="agenda-terdekat" class="hidden max-w-2xl mx-auto mb-8 bg-white rounded-2xl p-5 border-2 border-sky-200">
+                <h3 class="font-extrabold text-royalSD-dark mb-3">Agenda terdekat</h3>
+                <ul class="space-y-2.5"></ul>
+            </div>
+            <div id="kalender-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+    </section>
+
+    <section id="galeri" class="py-20 lg:py-28 bg-sky-50/50 border-t border-sky-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="inline-block text-skyBrand font-bold text-sm uppercase tracking-wider mb-2">Dokumentasi</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-royalSD-dark tracking-tight">Galeri Keceriaan Sekolah</h2>
+                <p class="text-slate-600 mt-3 text-base">Potret kebersamaan, kreativitas, dan semangat belajar siswa-siswi SD Inpres Abason.</p>
+            </div>
+
+            <div id="galeri-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"></div>
+        </div>
+    </section>
+
+    <!-- DATA SEKOLAH (TERKUNCI) -->
+    <section id="data" class="py-20 bg-white border-t border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-royalSD-dark text-center">Data Sekolah</h2>
+            <p class="text-slate-600 text-center mt-3 mb-10">Khusus warga sekolah yang memiliki password.</p>
+            <div id="data-grid" class="space-y-8"></div>
+        </div>
+    </section>
+
+    <dialog id="kunci-dialog" class="m-auto rounded-2xl p-6 w-[90vw] max-w-sm shadow-2xl backdrop:bg-slate-900/70">
+        <h3 id="kunci-judul" class="font-extrabold text-royalSD-dark mb-3"></h3>
+        <form id="kunci-form" class="space-y-3">
+            <div class="relative"><input id="kunci-sandi" type="password" required placeholder="Password" class="w-full pl-4 pr-12 py-3 rounded-xl border border-slate-300"><button type="button" id="kunci-mata" aria-label="Tampilkan password" class="absolute inset-y-0 right-0 px-4 text-slate-500 hover:text-royalSD cursor-pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path id="kunci-coret" class="hidden" d="M4 4l16 16"/></svg></button></div>
+            <p id="kunci-pesan" class="text-sm text-red-600"></p>
+            <a id="kunci-link" target="_blank" rel="noopener noreferrer" class="hidden text-center bg-emerald-600 text-white font-bold py-3 rounded-xl">Buka Google Drive</a>
+            <button id="kunci-ok" class="w-full bg-royalSD text-white font-bold py-3 rounded-xl cursor-pointer">Buka</button>
+            <button type="button" onclick="this.closest('dialog').close()" class="w-full text-slate-500 py-2 cursor-pointer">Tutup</button>
+        </form>
+    </dialog>
+
+    <!-- 8. BANNER CTA SPMB -->
+    <section class="py-16 lg:py-20 bg-white px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="relative rounded-[2.5rem] bg-gradient-to-r from-royalSD via-skyBrand to-sky-500 p-8 sm:p-12 lg:p-16 text-center lg:text-left overflow-hidden shadow-2xl">
+                <!-- Dekorasi -->
+                <div class="absolute -top-16 -right-16 w-64 h-64 bg-sunGold/30 rounded-full blur-2xl pointer-events-none"></div>
+                <div class="absolute -bottom-20 -left-20 w-72 h-72 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+
+                <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
+                    <div class="max-w-2xl space-y-4">
+                        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/20 text-white text-xs font-bold uppercase tracking-wider backdrop-blur-sm">
+                            <i data-lucide="bell" class="w-4 h-4 text-sunGold"></i> Penerimaan Murid Baru
+                        </span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+                            Mari Bergabung Bersama Keluarga Besar SD Inpres Abason!
+                        </h2>
+                        <p class="text-sky-100 text-base sm:text-lg">
+                            Daftarkan minat putra-putri Anda sekarang untuk Tahun Ajaran 2027/2028 dan dapatkan informasi jadwal serta persyaratan langsung dari panitia SPMB.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row lg:flex-col gap-3.5 w-full sm:w-auto shrink-0">
+                        <button onclick="openPPDBModal()" class="inline-flex items-center justify-center gap-2.5 bg-sunGold hover:bg-sunGold-hover text-slate-900 font-extrabold px-8 py-4 rounded-2xl shadow-lg hover:-translate-y-0.5 transition-all cursor-pointer">
+                            <i data-lucide="file-text" class="w-5 h-5"></i>
+                            <span>Formulir Minat SPMB</span>
+                        </button>
+                        <a href="https://wa.me/6285322672446?text=Halo%20Panitia%20SPMB%20SD%20Inpres%20Abason,%20saya%20ingin%20bertanya%20info%20pendaftaran." target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2.5 bg-white/15 hover:bg-white/25 text-white border border-white/30 font-bold px-8 py-4 rounded-2xl backdrop-blur-sm transition-all">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            <span>Tanya via WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. FOOTER LENGKAP -->
+    <footer id="kontak" class="bg-royalSD-dark text-sky-100 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                <!-- Identitas -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <img src="foto/logo.png" alt="Logo SD Inpres Abason" class="w-14 h-14 shrink-0">
+                        <div>
+                            <span class="font-display font-extrabold text-xl text-white block leading-none">SD Inpres Abason</span>
+                            <span class="text-sunGold text-xs font-bold uppercase tracking-wider">Cerdas, Berakhlak, Berbudaya</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-sky-200/80 leading-relaxed">
+                        Sekolah dasar negeri yang berkomitmen menghadirkan pendidikan berkualitas, ramah anak, dan berlandaskan Pembelajaran Mendalam.
+                    </p>
+                </div>
+
+                <!-- Tautan Cepat -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-5">Tautan Cepat</h4>
+                    <ul class="space-y-3 text-sm text-sky-200/90">
+                        <li><a href="#beranda" class="hover:text-sunGold transition-colors">Beranda</a></li>
+                        <li><a href="#profil" class="hover:text-sunGold transition-colors">Profil & Sambutan</a></li>
+                        <li><a href="#program" class="hover:text-sunGold transition-colors">Program & Ekstrakurikuler</a></li>
+                        <li><a href="#berita" class="hover:text-sunGold transition-colors">Berita & Pengumuman</a></li>
+                        <li><a href="#kalender" class="hover:text-sunGold transition-colors">Kalender Pendidikan</a></li>
+                        <li><a href="#galeri" class="hover:text-sunGold transition-colors">Galeri Kegiatan</a></li>
+                        <li><a href="#data" class="hover:text-sunGold transition-colors">Data Sekolah</a></li>
+                    </ul>
+                </div>
+
+                <!-- Jam Operasional -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-5">Jam Operasional</h4>
+                    <ul class="space-y-3 text-sm text-sky-200/90"><li class="flex items-center gap-2.5"><i data-lucide="clock" class="w-4 h-4 text-sunGold shrink-0"></i><span>Senin - Jumat, mulai 07.00 WITA</span></li></ul>
+                </div>
+
+                <!-- Kontak & Alamat -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-5">Kontak & Alamat</h4>
+                    <ul class="space-y-3.5 text-sm text-sky-200/90"><li class="flex items-start gap-2.5"><i data-lucide="map-pin" class="w-4 h-4 text-sunGold shrink-0 mt-1"></i><span>Jl. Raya Abason, RT 08 Dusun 4, Desa Abason, Kec. Totikum, Kab. Banggai Kepulauan, Sulawesi Tengah 94884</span></li>
+<li class="flex items-start gap-2.5"><i data-lucide="map" class="w-4 h-4 text-sunGold shrink-0 mt-1"></i><a href="https://maps.app.goo.gl/FoX1Y6RbXWzQJPhe9" target="_blank" rel="noopener" class="underline hover:text-sunGold">Buka lokasi di Google Maps</a></li>
+<li class="flex items-start gap-2.5"><i data-lucide="message-circle" class="w-4 h-4 text-sunGold shrink-0 mt-1"></i><a href="https://wa.me/6285322672446" target="_blank" rel="noopener">WhatsApp 0853-2267-2446</a></li>
+<li class="flex items-start gap-2.5"><i data-lucide="mail" class="w-4 h-4 text-sunGold shrink-0 mt-1"></i><a class="break-all" href="mailto:sdninpresabason@gmail.com">sdninpresabason@gmail.com</a></li>
+<li class="flex items-start gap-2.5"><i data-lucide="globe" class="w-4 h-4 text-sunGold shrink-0 mt-1"></i><a href="https://www.facebook.com/profile.php?id=61590364624921" target="_blank" rel="noopener">Halaman Facebook</a></li>
+<li class="flex items-start gap-2.5"><i data-lucide="school" class="w-4 h-4 text-sunGold shrink-0 mt-1"></i><span>NPSN 40200271</span></li>
+</ul>
+                </div>
+            </div>
+
+            <div class="pt-8 text-center sm:flex sm:items-center sm:justify-between text-xs text-sky-200/60 space-y-2 sm:space-y-0">
+                <p>&copy; 2026 SD Inpres Abason. Hak Cipta Dilindungi.</p>
+                <p>Dirancang dengan penuh semangat untuk pendidikan dasar Indonesia.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL 1: INFO / FORMULIR SPMB -->
+    <div id="ppdb-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-royalSD-dark/70 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closePPDBModal()" aria-label="Tutup" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div id="ppdb-form-view">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sunGold-light text-sunGold-hover text-xs font-extrabold mb-3">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> SPMB 2027/2028
+                </span>
+                <h3 class="font-display text-2xl font-extrabold text-royalSD-dark">Formulir Minat SPMB</h3>
+                <p class="text-sm text-slate-500 mt-1 mb-6">Isi data singkat di bawah ini agar panitia dapat mengirimkan informasi jadwal pendaftaran SD Inpres Abason.</p>
+
+                <form id="ppdb-form" onsubmit="submitPPDB(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Lengkap Calon Siswa</label>
+                        <input type="text" required placeholder="Contoh: Budi Santoso" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-skyBrand">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Asal TK / PAUD (Opsional)</label>
+                            <input type="text" placeholder="Contoh: TK Pertiwi" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-skyBrand">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Nomor WhatsApp Orang Tua</label>
+                            <input type="tel" required placeholder="0812-3456-7890" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-skyBrand">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Orang Tua / Wali</label>
+                        <input type="text" required placeholder="Nama Ayah / Ibu" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-skyBrand">
+                    </div>
+                    <button type="submit" class="w-full bg-royalSD hover:bg-royalSD-dark text-white font-bold py-3.5 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Kirim Formulir Minat</span>
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                    </button>
+                </form>
+            </div>
+
+            <div id="ppdb-success-view" class="hidden text-center py-6 space-y-4">
+                <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+                    <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+                </div>
+                <h3 class="font-display text-2xl font-extrabold text-royalSD-dark">Terima Kasih!</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Satu langkah lagi: tekan <strong>Kirim</strong> di WhatsApp agar data minat pendaftaran sampai ke sekolah.
+                </p>
+                <button onclick="closePPDBModal()" class="bg-skyBrand hover:bg-skyBrand-dark text-white font-bold px-8 py-3 rounded-xl transition-all cursor-pointer">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: DETAIL BERITA / PENGUMUMAN -->
+    <div id="news-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-royalSD-dark/70 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl relative max-h-[90vh] flex flex-col">
+            <button onclick="closeNewsModal()" aria-label="Tutup" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-slate-700 flex items-center justify-center shadow cursor-pointer">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <img id="news-modal-img" src="" alt="Gambar Berita" class="w-full h-56 object-cover bg-sky-100">
+            <div class="p-6 sm:p-8 overflow-y-auto space-y-4">
+                <div class="flex items-center gap-3 text-xs font-bold">
+                    <span id="news-modal-cat" class="px-3 py-1 rounded-full bg-skyBrand-light text-skyBrand"></span>
+                    <span id="news-modal-date" class="text-slate-500"></span>
+                </div>
+                <h3 id="news-modal-title" class="font-display text-2xl font-extrabold text-royalSD-dark leading-snug"></h3>
+                <p id="news-modal-body" class="whitespace-pre-line text-sm sm:text-base text-slate-600 leading-relaxed"></p>
+                <div class="pt-3">
+                    <button onclick="closeNewsModal()" class="w-full sm:w-auto bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-6 py-2.5 rounded-xl transition-colors cursor-pointer">
+                        Tutup Artikel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT INTERAKTIVITAS -->
+    <script src="berita.js"></script>
+    <script src="galeri.js"></script>
+    <script src="kalender.js"></script>
+    <script src="data-sekolah.js"></script>
+    <script>
+        // Ikon: kalau gagal dimuat, halaman tetap jalan
+        function pasangIkon() { if (window.lucide) lucide.createIcons(); }
+        pasangIkon();
+
+        // Kartu berita dibuat otomatis dari berita.js
+        const warnaKategori = {
+            Kegiatan: 'bg-skyBrand text-white',
+            Prestasi: 'bg-sunGold text-slate-900',
+            Pengumuman: 'bg-emerald-600 text-white'
+        };
+        const newsGrid = document.getElementById('news-grid');
+        newsData.forEach((item, i) => {
+            const card = document.createElement('article');
+            card.className = 'group bg-slate-50 rounded-3xl overflow-hidden border border-slate-200/80 hover:shadow-soft transition-all duration-300 flex flex-col';
+            card.innerHTML = `
+                <div class="relative h-52 overflow-hidden bg-sky-100">
+                    <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <span data-f="category" class="absolute top-4 left-4 text-xs font-bold px-3 py-1 rounded-full shadow ${warnaKategori[item.category] || 'bg-slate-700 text-white'}"></span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <div class="flex items-center gap-2 text-xs text-slate-500 font-semibold mb-3">
+                        <i data-lucide="calendar" class="w-3.5 h-3.5 text-sunGold"></i> <span data-f="date"></span>
+                    </div>
+                    <h3 data-f="title" class="font-display text-lg font-extrabold text-royalSD-dark group-hover:text-skyBrand transition-colors mb-2.5 leading-snug"></h3>
+                    <p data-f="summary" class="text-sm text-slate-600 leading-relaxed mb-5 flex-1"></p>
+                    <button class="inline-flex items-center gap-1.5 text-sm font-extrabold text-skyBrand hover:text-royalSD transition-colors cursor-pointer">
+                        Baca Selengkapnya <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>`;
+            card.querySelectorAll('[data-f]').forEach(el => el.textContent = item[el.dataset.f]);
+            const img = card.querySelector('img');
+            img.alt = item.title;
+            img.onerror = () => { img.onerror = null; img.src = 'https://placehold.co/600x400/0284c7/FFFFFF?text=Berita'; };
+            img.src = item.img;
+            if (item.img.endsWith('logo.png')) img.classList.replace('object-cover', 'object-contain');
+            card.querySelector('button').onclick = () => openNewsModal(i);
+            newsGrid.appendChild(card);
+        });
+        pasangIkon();
+
+        // Tampilkan 6 berita dulu, sisanya lewat tombol
+        const kartuBerita = [...newsGrid.children];
+        let jumlahTampil = 6;
+        const tombolLagi = document.createElement('button');
+        tombolLagi.type = 'button';
+        tombolLagi.textContent = 'Lihat berita lainnya';
+        tombolLagi.className = 'block mx-auto mt-10 bg-royalSD hover:bg-royalSD-dark text-white font-bold px-6 py-3 rounded-xl cursor-pointer';
+        newsGrid.after(tombolLagi);
+        function aturBerita() {
+            kartuBerita.forEach((kartu, i) => kartu.classList.toggle('hidden', i >= jumlahTampil));
+            tombolLagi.classList.toggle('hidden', jumlahTampil >= kartuBerita.length);
+        }
+        tombolLagi.addEventListener('click', () => { jumlahTampil += 6; aturBerita(); });
+        aturBerita();
+
+        // Galeri dibuat otomatis dari galeri.js
+        const galeriGrid = document.getElementById('galeri-grid');
+        galeriData.forEach(item => {
+            const kotak = document.createElement('div');
+            kotak.className = 'group relative rounded-3xl overflow-hidden shadow-sm aspect-square bg-slate-200';
+            kotak.innerHTML = `
+                <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-royalSD-dark/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5">
+                    <p class="text-white font-bold text-sm"></p>
+                </div>`;
+            const img = kotak.querySelector('img');
+            img.alt = item.judul;
+            img.onerror = () => { img.onerror = null; img.src = 'https://placehold.co/500x500/0284c7/FFFFFF?text=Foto+belum+ada'; };
+            img.src = item.img;
+            kotak.querySelector('p').textContent = item.judul;
+            galeriGrid.appendChild(kotak);
+        });
+
+        // Kalender dibuat otomatis dari kalender.js
+        const warnaAgenda = { Libur: 'bg-red-100 text-red-700', Ujian: 'bg-amber-100 text-amber-800', Rapor: 'bg-blue-100 text-blue-800', Kegiatan: 'bg-emerald-100 text-emerald-800' };
+        kalenderData.forEach(({ bulan, agenda }) => {
+            const kartu = document.createElement('div');
+            kartu.className = 'bg-white rounded-2xl p-5 border border-slate-200';
+            kartu.innerHTML = '<h3 class="font-extrabold text-royalSD-dark mb-3"></h3><ul class="space-y-2.5"></ul>';
+            kartu.querySelector('h3').textContent = bulan;
+            const daftar = kartu.querySelector('ul');
+            if (!agenda.length) daftar.innerHTML = '<li class="text-sm text-slate-500">Tidak ada agenda khusus.</li>';
+            agenda.forEach(([tanggal, nama, jenis]) => {
+                const li = document.createElement('li');
+                li.className = 'flex items-start gap-3 text-sm';
+                li.innerHTML = `<span class="w-14 shrink-0 text-center rounded-lg py-0.5 font-bold ${warnaAgenda[jenis] || 'bg-slate-100'}"></span><span class="text-slate-700"></span>`;
+                li.firstChild.textContent = tanggal;
+                li.firstChild.title = jenis;
+                li.lastChild.textContent = nama;
+                daftar.appendChild(li);
+            });
+            document.getElementById('kalender-grid').appendChild(kartu);
+        });
+
+        // Data terkunci dari data-sekolah.js
+        const dialogKunci = document.getElementById('kunci-dialog');
+        const el = id => document.getElementById(id);
+        let dipilih;
+        const byte = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+        async function bukaKunci({ s, v, d }, sandi) {
+            const dasar = await crypto.subtle.importKey('raw', new TextEncoder().encode(sandi), 'PBKDF2', false, ['deriveKey']);
+            const k = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: byte(s), iterations: 600000, hash: 'SHA-256' }, dasar, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+            return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: byte(v) }, k, byte(d)));
+        }
+        const grupData = {};
+        daftarData.forEach(x => {
+            if (!grupData[x.grup]) {
+                const blok = document.createElement('div');
+                blok.innerHTML = '<h3 class="font-extrabold text-royalSD-dark mb-3"></h3><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>';
+                blok.firstChild.textContent = x.grup;
+                el('data-grid').appendChild(blok);
+                grupData[x.grup] = blok.lastChild;
+            }
+            const tombol = document.createElement('button');
+            tombol.type = 'button';
+            tombol.className = 'text-left p-4 rounded-xl border border-slate-200 bg-slate-50 hover:border-skyBrand font-semibold cursor-pointer';
+            tombol.textContent = '🔒 ' + x.judul;
+            tombol.onclick = () => {
+                dipilih = x;
+                el('kunci-form').reset();
+                el('kunci-judul').textContent = x.judul;
+                el('kunci-pesan').textContent = x.kunci ? '' : 'Link belum diisi oleh admin.';
+                el('kunci-link').classList.add('hidden');
+                el('kunci-link').classList.remove('block');
+                el('kunci-link').removeAttribute('href');
+                el('kunci-ok').classList.remove('hidden');
+                dialogKunci.showModal();
+            };
+            grupData[x.grup].appendChild(tombol);
+        });
+        function lihatSandi(tampil) {
+            el('kunci-sandi').type = tampil ? 'text' : 'password';
+            el('kunci-coret').classList.toggle('hidden', !tampil);
+            el('kunci-mata').setAttribute('aria-label', tampil ? 'Sembunyikan password' : 'Tampilkan password');
+        }
+        el('kunci-mata').addEventListener('click', () => lihatSandi(el('kunci-sandi').type === 'password'));
+        dialogKunci.addEventListener('close', () => lihatSandi(false));
+        el('kunci-form').addEventListener('submit', async e => {
+            e.preventDefault();
+            if (!dipilih.kunci) return;
+            el('kunci-pesan').textContent = 'Memeriksa...';
+            try {
+                const link = await bukaKunci(dipilih.kunci, el('kunci-sandi').value);
+                if (!link.startsWith('https://')) throw new Error();
+                el('kunci-link').href = link;
+                el('kunci-link').classList.replace('hidden', 'block');
+                el('kunci-ok').classList.add('hidden');
+                el('kunci-pesan').textContent = '';
+            } catch {
+                el('kunci-pesan').textContent = 'Password salah.';
+            }
+        });
+        dialogKunci.addEventListener('close', () => { el('kunci-link').removeAttribute('href'); el('kunci-sandi').value = ''; });
+
+        // Agenda terdekat: dihitung dari kalender.js dan tanggal hari ini
+        const namaBulan = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+        const hariIni = new Date(); hariIni.setHours(0, 0, 0, 0);
+        const terdekat = kalenderData.flatMap(({ bulan, agenda }) => {
+            const [nama, tahun] = bulan.split(' ');
+            return agenda.map(([tanggal, kegiatan]) => {
+                const [awal, akhir = awal] = tanggal.split('-').map(Number);
+                const b = namaBulan.indexOf(nama);
+                return { kegiatan, teks: tanggal + ' ' + bulan, mulai: new Date(tahun, b, awal), selesai: new Date(tahun, b, akhir) };
+            });
+        }).filter(a => a.selesai >= hariIni).sort((a, b) => a.mulai - b.mulai).slice(0, 4);
+        if (terdekat.length) {
+            const kotak = el('agenda-terdekat');
+            terdekat.forEach(a => {
+                const li = document.createElement('li');
+                li.className = 'text-sm text-slate-700';
+                const t = document.createElement('strong');
+                t.textContent = a.teks + ': ';
+                li.append(t, a.kegiatan + (a.mulai <= hariIni ? (a.mulai < a.selesai ? ' (sedang berlangsung)' : ' (hari ini)') : ''));
+                kotak.querySelector('ul').appendChild(li);
+            });
+            kotak.classList.remove('hidden');
+        }
+
+        // Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function closeMobileMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        // Modal SPMB
+        const ppdbModal = document.getElementById('ppdb-modal');
+        const ppdbFormView = document.getElementById('ppdb-form-view');
+        const ppdbSuccessView = document.getElementById('ppdb-success-view');
+        const ppdbForm = document.getElementById('ppdb-form');
+
+        function openPPDBModal() {
+            ppdbFormView.classList.remove('hidden');
+            ppdbSuccessView.classList.add('hidden');
+            ppdbForm.reset();
+            ppdbModal.classList.remove('hidden');
+            ppdbModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePPDBModal() {
+            ppdbModal.classList.add('hidden');
+            ppdbModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function submitPPDB(e) {
+            e.preventDefault();
+            const [siswa, tk, wa, ortu] = [...ppdbForm.querySelectorAll('input')].map(i => i.value.trim());
+            const pesan = `Formulir Minat SPMB SD Inpres Abason\nNama calon siswa: ${siswa}\nAsal TK/PAUD: ${tk || '-'}\nNama orang tua/wali: ${ortu}\nNomor WhatsApp: ${wa}`;
+            window.open('https://wa.me/6285322672446?text=' + encodeURIComponent(pesan), '_blank');
+            ppdbFormView.classList.add('hidden');
+            ppdbSuccessView.classList.remove('hidden');
+        }
+
+        ppdbModal.addEventListener('click', (e) => {
+            if (e.target === ppdbModal) closePPDBModal();
+        });
+
+        // Modal Berita
+        const newsModal = document.getElementById('news-modal');
+        function openNewsModal(index) {
+            const item = newsData[index];
+            document.getElementById('news-modal-img').src = item.img;
+            document.getElementById('news-modal-img').style.objectFit = item.img.endsWith('logo.png') ? 'contain' : 'cover';
+            document.getElementById('news-modal-cat').textContent = item.category;
+            document.getElementById('news-modal-date').textContent = item.date;
+            document.getElementById('news-modal-title').textContent = item.title;
+            document.getElementById('news-modal-body').textContent = item.body;
+            newsModal.classList.remove('hidden');
+            newsModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeNewsModal() {
+            newsModal.classList.add('hidden');
+            newsModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        newsModal.addEventListener('click', (e) => {
+            if (e.target === newsModal) closeNewsModal();
+        });
+    </script>
+</body>
+</html>
