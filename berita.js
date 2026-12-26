@@ -147,7 +147,7 @@ Keberhasilan Regu Gerak Jalan Putri SD Inpres Abason menjadi kado manis bagi kel
         category: "Kegiatan",
         date: "17 Juli 2026",
         title: "Sambut Tahun Ajaran Baru, SD Inpres Abason Gelar MPLS bagi Siswa Kelas I",
-        img: "foto/mpls-2026.jpeg",
+        img: "foto/mpls-2026.jpg",
         summary: "SD Inpres Abason menggelar Masa Pengenalan Lingkungan Sekolah (MPLS) bagi 10 siswa baru kelas I Tahun Ajaran 2026/2027 pada 13-17 Juli 2026, terdiri dari 4 siswa laki-laki dan 6 siswa perempuan.",
         body: `ABASON – SD Inpres Abason menggelar kegiatan Masa Pengenalan Lingkungan Sekolah (MPLS) bagi siswa baru kelas I Tahun Ajaran 2026/2027. Kegiatan ini dilaksanakan selama lima hari, mulai Senin, 13 Juli 2026 hingga Jumat, 17 Juli 2026, di lingkungan SD Inpres Abason, Desa Abason, Kecamatan Totikum, Kabupaten Banggai Kepulauan.
 
@@ -164,7 +164,6 @@ Orang tua murid turut hadir dan mendampingi putra-putrinya selama masa pengenala
 Pada hari terakhir, Jumat, 17 Juli 2026, kegiatan MPLS ditutup dengan foto bersama siswa baru kelas I beserta orang tua murid dan Kepala SD Inpres Abason, Ibu Rohayati, S.Pd.SD, di halaman sekolah. Para siswa tampak ceria mengenakan seragam merah putih lengkap dengan topi dan tanda pengenal peserta MPLS.
 
 Melalui kegiatan MPLS ini, siswa baru kelas I SD Inpres Abason diharapkan dapat memulai Tahun Ajaran 2026/2027 dengan semangat, percaya diri, dan siap mengikuti proses pembelajaran dengan baik.
-`
     },
     {
         category: "Kegiatan",
