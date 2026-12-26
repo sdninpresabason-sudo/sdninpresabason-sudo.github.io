@@ -13,13 +13,6 @@
     <meta property="og:image" content="https://sdninpresabason-sudo.github.io/foto/penerimaan-rapor.jpeg">
     <link rel="icon" type="image/png" href="foto/logo.png">
 
-    <!-- Google Fonts: Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- Lucide Icons (CDN) -->
-    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
     <link rel="stylesheet" href="style.css">
 
     <style>
@@ -609,8 +602,30 @@
     <script src="kalender.js"></script>
     <script src="data-sekolah.js"></script>
     <script>
-        // Ikon: kalau gagal dimuat, halaman tetap jalan
-        function pasangIkon() { if (window.lucide) lucide.createIcons(); }
+        // Ikon sederhana lokal agar situs tetap lengkap saat jaringan terputus.
+        const ikonFallback = {
+            'sparkles': '✦', 'menu': '☰', 'user-plus': '+', 'compass': '◎',
+            'smile': '☺', 'award': '★', 'users': '●', 'user-check': '✓',
+            'trophy': '★', 'shield-check': '✓', 'heart-handshake': '♥',
+            'target': '◎', 'rocket': '▲', 'book-open-check': '▤', 'sprout': '♧',
+            'activity': '≈', 'palette': '◉', 'laptop': '▣', 'heart': '♥',
+            'bell': '!', 'file-text': '≡', 'message-circle': '●', 'clock': '◷',
+            'map-pin': '●', 'map': '◆', 'mail': '@', 'globe': '◎', 'school': '▦',
+            'x': '×', 'send': '➤', 'check-circle-2': '✓', 'calendar': '□',
+            'arrow-right': '→'
+        };
+        function pasangIkon() {
+            if (window.lucide) {
+                lucide.createIcons();
+                return;
+            }
+            document.querySelectorAll('i[data-lucide]').forEach(el => {
+                const nama = el.dataset.lucide;
+                if (el.textContent.trim()) return;
+                el.textContent = ikonFallback[nama] || '•';
+                el.setAttribute('aria-hidden', 'true');
+            });
+        }
         pasangIkon();
 
         // Kartu berita dibuat otomatis dari berita.js
