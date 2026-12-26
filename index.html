@@ -12,6 +12,7 @@
     <meta property="og:url" content="https://sdninpresabason-sudo.github.io/">
     <meta property="og:image" content="https://sdninpresabason-sudo.github.io/foto/penerimaan-rapor.jpeg">
     <link rel="icon" type="image/png" href="foto/logo.png">
+    <link rel="apple-touch-icon" href="foto/logo.png">
 
     <link rel="stylesheet" href="style.css">
 
@@ -919,7 +920,7 @@
 
         // Link per berita: #berita-judul-berita
         const slugBerita = i => 'berita-' + newsData[i].title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-        const linkBerita = i => location.href.split('#')[0] + '#' + slugBerita(i);
+        const linkBerita = i => new URL('berita/' + slugBerita(i).slice(7) + '.html', location.href.split('#')[0]).href;
 
         // Modal Berita
         const newsModal = document.getElementById('news-modal');
@@ -961,7 +962,6 @@
             tautan.textContent = judul.textContent;
             judul.textContent = '';
             judul.append(tautan);
-            kartu.querySelector('button').remove();
             kartu.classList.add('cursor-pointer');
             kartu.onclick = e => { e.preventDefault(); openNewsModal(i); };
         });
