@@ -164,6 +164,7 @@ Orang tua murid turut hadir dan mendampingi putra-putrinya selama masa pengenala
 Pada hari terakhir, Jumat, 17 Juli 2026, kegiatan MPLS ditutup dengan foto bersama siswa baru kelas I beserta orang tua murid dan Kepala SD Inpres Abason, Ibu Rohayati, S.Pd.SD, di halaman sekolah. Para siswa tampak ceria mengenakan seragam merah putih lengkap dengan topi dan tanda pengenal peserta MPLS.
 
 Melalui kegiatan MPLS ini, siswa baru kelas I SD Inpres Abason diharapkan dapat memulai Tahun Ajaran 2026/2027 dengan semangat, percaya diri, dan siap mengikuti proses pembelajaran dengan baik.
+`
     },
     {
         category: "Kegiatan",
