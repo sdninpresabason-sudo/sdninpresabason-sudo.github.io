@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buat halaman berita</title>
+<h1>Buat halaman pratinjau berita</h1>
+<p>Klik judul untuk mengunduh berkasnya, lalu unggah ke folder <b>berita</b> di GitHub.</p>
+<ul id="daftar"></ul>
+<script src="berita.js"></script>
+<script>
+const S = 'https://sdninpresabason-sudo.github.io/';
+const e = t => t.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+newsData.forEach(x => {
+    const slug = x.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const isi = `<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8">
+<title>${e(x.title)}</title>
+<meta property="og:type" content="article">
+<meta property="og:title" content="${e(x.title)}">
+<meta property="og:description" content="${e(x.summary)}">
+<meta property="og:image" content="${new URL(x.img, S).href}">
+<meta property="og:url" content="${S}berita/${slug}.html">
+<script>location.replace('../#berita-${slug}')<\/script>
+</head><body><a href="../#berita-${slug}">Baca berita</a></body></html>`;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([isi], { type: 'text/html' }));
+    a.download = slug + '.html';
+    a.textContent = x.title;
+    const li = document.createElement('li');
+    li.append(a);
+    document.getElementById('daftar').append(li);
+});
+</script>
