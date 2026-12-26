@@ -50,7 +50,7 @@ Salah satu prioritas utama dalam RKAS 2027 adalah Intervensi Rapor Pendidikan de
 
 Selain itu, anggaran juga dialokasikan untuk pelaksanaan kegiatan pembelajaran dan ekstrakurikuler sebesar Rp5.500.000, yang meliputi kegiatan Pramuka, lomba O2SN dan FLS3N, serta kegiatan HUT RI. Untuk pelaksanaan asesmen dan evaluasi pembelajaran dialokasikan sebesar Rp4.475.000, termasuk dukungan pelaksanaan Tes Kemampuan Akademik (TKA).
 
-Komponen lainnya meliputi pelaksanaan administrasi kegiatan sekolah sebesar Rp15.669.000, pembiayaan langganan daya dan jasa sebesar Rp9.014.000, pemeliharaan sarana dan prasarana sekolah sebesar Rp5.138.000, belanja cetak dan penggandaan sebesar Rp2.869.000, serta pengembangan profesi guru dan tenaga kependidikan melalui kegiatan KKG dan MKKS.
+Komponen lainnya meliputi pelaksanaan administrasi kegiatan sekolah sebesar Rp15.669.000, pembiayaan langganan daya dan jasa sebesar Rp9.014.000, pemeliharaan sarana dan prasarana sekolah sebesar Rp5.138.000, belanja cetak dan penggandaan sebesar Rp2.869.000, serta pengembangan profesi guru dan tenaga kependidikan melalui kegiatan KKG dan MKKS sebesar Rp400.000.
 
 Penyusunan RKAS ini mengacu pada komponen penggunaan Dana BOS Reguler sesuai Permendikdasmen Nomor 8 Tahun 2026, serta disusun berdasarkan kebutuhan nyata sekolah dan hasil refleksi Rapor Pendidikan, agar setiap rupiah yang dibelanjakan benar-benar berdampak pada peningkatan mutu pembelajaran murid.
 

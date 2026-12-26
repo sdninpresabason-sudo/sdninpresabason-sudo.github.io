@@ -64,7 +64,7 @@
 
                 <!-- Tombol CTA & Mobile Toggle -->
                 <div class="flex items-center gap-3">
-                    <button onclick="openPPDBModal()" class="hidden sm:inline-flex items-center gap-2 bg-sunGold hover:bg-sunGold-hover text-slate-900 font-extrabold text-sm px-5 py-2.5 rounded-xl shadow-gold hover:-translate-y-0.5 transition-all cursor-pointer">
+                    <button onclick="location.hash='spmb'" class="hidden sm:inline-flex items-center gap-2 bg-sunGold hover:bg-sunGold-hover text-slate-900 font-extrabold text-sm px-5 py-2.5 rounded-xl shadow-gold hover:-translate-y-0.5 transition-all cursor-pointer">
                         <i data-lucide="sparkles" class="w-4 h-4"></i>
                         <span>Info SPMB</span>
                     </button>
@@ -80,6 +80,7 @@
         <div id="mobile-menu" class="hidden xl:hidden bg-white border-t border-sky-100 px-4 pt-3 pb-6 space-y-2 shadow-xl">
             <a href="#beranda" class="mobile-link block px-4 py-3 rounded-xl font-bold text-skyBrand bg-sky-50">Beranda</a>
             <a href="#profil" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-slate-600 hover:bg-sky-50 hover:text-skyBrand">Profil</a>
+            <a href="#guru" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-slate-600 hover:bg-sky-50 hover:text-skyBrand">Guru & Tendik</a>
             <a href="#program" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-slate-600 hover:bg-sky-50 hover:text-skyBrand">Program</a>
             <a href="#berita" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-slate-600 hover:bg-sky-50 hover:text-skyBrand">Berita & Kegiatan</a>
             <a href="#kalender" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-slate-600 hover:bg-sky-50 hover:text-skyBrand">Kalender</a>
@@ -87,7 +88,7 @@
             <a href="#data" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-slate-600 hover:bg-sky-50 hover:text-skyBrand">Data Sekolah</a>
             <a href="#kontak" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-slate-600 hover:bg-sky-50 hover:text-skyBrand">Kontak</a>
             <div class="pt-2">
-                <button onclick="openPPDBModal(); closeMobileMenu();" class="w-full flex items-center justify-center gap-2 bg-sunGold hover:bg-sunGold-hover text-slate-900 font-extrabold py-3.5 rounded-xl shadow-gold transition-all cursor-pointer">
+                <button onclick="location.hash='spmb'; closeMobileMenu();" class="w-full flex items-center justify-center gap-2 bg-sunGold hover:bg-sunGold-hover text-slate-900 font-extrabold py-3.5 rounded-xl shadow-gold transition-all cursor-pointer">
                     <i data-lucide="sparkles" class="w-4 h-4"></i>
                     <span>Info SPMB 2027/2028</span>
                 </button>
@@ -275,6 +276,13 @@
         </div>
     </section>
 
+    <section id="guru" class="py-20 bg-slate-50 border-t border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-royalSD-dark text-center mb-10">Guru & Tenaga Kependidikan</h2>
+            <div id="guru-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"></div>
+        </div>
+    </section>
+
     <!-- 5. PROGRAM UNGGULAN & EKSTRAKURIKULER -->
     <section id="program" class="py-20 lg:py-28 bg-slate-50 border-y border-slate-200/70">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -289,6 +297,24 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-card">
+                    <div class="w-14 h-14 rounded-2xl bg-sky-100 text-skyBrand flex items-center justify-center mb-5"><i data-lucide="compass" class="w-7 h-7"></i></div>
+                    <h3 class="font-display text-xl font-extrabold text-royalSD-dark mb-2.5">Pramuka</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Melatih kemandirian, disiplin, kerja sama, dan cinta tanah air.</p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-card">
+                    <div class="w-14 h-14 rounded-2xl bg-sky-100 text-skyBrand flex items-center justify-center mb-5"><i data-lucide="trophy" class="w-7 h-7"></i></div>
+                    <h3 class="font-display text-xl font-extrabold text-royalSD-dark mb-2.5">O2SN</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Pembinaan bakat olahraga untuk Olimpiade Olahraga Siswa Nasional.</p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-card">
+                    <div class="w-14 h-14 rounded-2xl bg-sky-100 text-skyBrand flex items-center justify-center mb-5"><i data-lucide="palette" class="w-7 h-7"></i></div>
+                    <h3 class="font-display text-xl font-extrabold text-royalSD-dark mb-2.5">FLS3N</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Pembinaan bakat untuk Festival dan Lomba Seni dan Sastra Siswa Nasional.</p>
+                </div>
+
                 <!-- Program 1: Literasi & Numerasi -->
                 <div class="group bg-white rounded-3xl p-7 border border-slate-200/80 shadow-card hover:border-skyBrand hover:-translate-y-1.5 transition-all duration-300">
                     <div class="w-14 h-14 rounded-2xl bg-sky-100 text-skyBrand flex items-center justify-center mb-5 group-hover:bg-skyBrand group-hover:text-white transition-colors">
@@ -424,6 +450,19 @@
         </form>
     </dialog>
 
+    <section id="spmb" class="py-20 bg-slate-50 border-t border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-royalSD-dark text-center">Info SPMB 2027/2028</h2>
+            <p class="text-slate-600 text-center mt-3 mb-10">Ketentuan umum mengacu pada Permendikdasmen Nomor 3 Tahun 2025. Petunjuk teknis daerah untuk 2027/2028 dapat menambah ketentuan.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+<div class="bg-sky-50/70 rounded-2xl p-5 border border-sky-100"><h3 class="font-extrabold text-royalSD-dark mb-3">Jadwal</h3><ul class="list-decimal pl-4 space-y-1 text-sm text-slate-600 leading-relaxed"><li>Pendaftaran, seleksi, pengumuman, dan daftar ulang: <strong>akan diumumkan oleh sekolah</strong>.</li></ul></div>
+<div class="bg-sky-50/70 rounded-2xl p-5 border border-sky-100"><h3 class="font-extrabold text-royalSD-dark mb-3">Syarat usia kelas 1 (per 1 Juli 2027)</h3><ul class="list-decimal pl-4 space-y-1 text-sm text-slate-600 leading-relaxed"><li>Usia 7 tahun diprioritaskan.</li><li>Usia paling rendah 6 tahun dapat mendaftar.</li><li>Usia 5 tahun 6 bulan hanya untuk anak dengan kecerdasan atau bakat istimewa dan siap secara psikis, dengan rekomendasi tertulis psikolog (atau dewan guru bila psikolog tidak tersedia).</li><li>Tidak ada tes membaca, menulis, atau berhitung.</li></ul></div>
+<div class="bg-sky-50/70 rounded-2xl p-5 border border-sky-100"><h3 class="font-extrabold text-royalSD-dark mb-3">Berkas yang dibawa (asli dan fotokopi)</h3><ul class="list-decimal pl-4 space-y-1 text-sm text-slate-600 leading-relaxed"><li>Akta kelahiran atau surat keterangan lahir.</li><li>Kartu Keluarga (terbit paling singkat 1 tahun sebelum pendaftaran untuk jalur domisili).</li><li>Afirmasi: bukti keikutsertaan program bantuan bagi keluarga tidak mampu, atau bukti disabilitas.</li><li>Mutasi: surat penugasan orang tua/wali dan surat pindah domisili.</li></ul></div>
+<div class="bg-sky-50/70 rounded-2xl p-5 border border-sky-100"><h3 class="font-extrabold text-royalSD-dark mb-3">Jalur penerimaan</h3><ul class="list-decimal pl-4 space-y-1 text-sm text-slate-600 leading-relaxed"><li>Domisili: tinggal di wilayah penerimaan sekolah.</li><li>Afirmasi: keluarga kurang mampu dan penyandang disabilitas.</li><li>Mutasi: pindah tugas orang tua/wali, atau anak guru.</li></ul></div>
+            </div>
+        </div>
+    </section>
+
     <!-- 8. BANNER CTA SPMB -->
     <section class="py-16 lg:py-20 bg-white px-4 sm:px-6 lg:px-8">
         <div class="max-w-6xl mx-auto">
@@ -484,6 +523,7 @@
                     <ul class="space-y-3 text-sm text-sky-200/90">
                         <li><a href="#beranda" class="hover:text-sunGold transition-colors">Beranda</a></li>
                         <li><a href="#profil" class="hover:text-sunGold transition-colors">Profil & Sambutan</a></li>
+                        <li><a href="#guru" class="hover:text-sunGold transition-colors">Guru & Tendik</a></li>
                         <li><a href="#program" class="hover:text-sunGold transition-colors">Program & Ekstrakurikuler</a></li>
                         <li><a href="#berita" class="hover:text-sunGold transition-colors">Berita & Pengumuman</a></li>
                         <li><a href="#kalender" class="hover:text-sunGold transition-colors">Kalender Pendidikan</a></li>
@@ -588,6 +628,7 @@
                 <h3 id="news-modal-title" class="font-display text-2xl font-extrabold text-royalSD-dark leading-snug"></h3>
                 <p id="news-modal-body" class="whitespace-pre-line text-sm sm:text-base text-slate-600 leading-relaxed"></p>
                 <div class="pt-3">
+                    <button type="button" id="news-modal-salin" class="w-full sm:w-auto bg-royalSD text-white font-bold px-6 py-2.5 rounded-xl cursor-pointer">Salin link berita</button>
                     <button onclick="closeNewsModal()" class="w-full sm:w-auto bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-6 py-2.5 rounded-xl transition-colors cursor-pointer">
                         Tutup Artikel
                     </button>
@@ -599,6 +640,7 @@
     <!-- JAVASCRIPT INTERAKTIVITAS -->
     <script src="berita.js"></script>
     <script src="galeri.js"></script>
+    <script src="guru.js"></script>
     <script src="kalender.js"></script>
     <script src="data-sekolah.js"></script>
     <script>
@@ -657,6 +699,7 @@
             const img = card.querySelector('img');
             img.alt = item.title;
             img.onerror = () => { img.onerror = null; img.src = 'https://placehold.co/600x400/0284c7/FFFFFF?text=Berita'; };
+            img.loading = 'lazy';
             img.src = item.img;
             if (item.img.endsWith('logo.png')) img.classList.replace('object-cover', 'object-contain');
             card.querySelector('button').onclick = () => openNewsModal(i);
@@ -692,9 +735,23 @@
             const img = kotak.querySelector('img');
             img.alt = item.judul;
             img.onerror = () => { img.onerror = null; img.src = 'https://placehold.co/500x500/0284c7/FFFFFF?text=Foto+belum+ada'; };
+            img.loading = 'lazy';
             img.src = item.img;
             kotak.querySelector('p').textContent = item.judul;
             galeriGrid.appendChild(kotak);
+        });
+
+        // Guru dibuat otomatis dari guru.js
+        guruData.forEach(g => {
+            const k = document.createElement('div');
+            k.className = 'bg-white rounded-2xl overflow-hidden border border-slate-200 text-center';
+            k.innerHTML = '<img loading="lazy" class="w-full aspect-[4/5] object-cover object-top"><div class="p-4"><h3 class="font-extrabold text-royalSD-dark text-sm"></h3><p class="text-xs text-slate-500 mt-1"></p></div>';
+            const img = k.querySelector('img');
+            img.alt = g.nama;
+            img.src = g.img;
+            k.querySelector('h3').textContent = g.nama;
+            k.querySelector('p').textContent = g.jabatan;
+            document.getElementById('guru-grid').appendChild(k);
         });
 
         // Kalender dibuat otomatis dari kalender.js
@@ -853,10 +910,27 @@
             if (e.target === ppdbModal) closePPDBModal();
         });
 
+        // Tombol Esc menutup jendela berita dan SPMB
+        document.addEventListener('keydown', e => {
+            if (e.key !== 'Escape') return;
+            if (!ppdbModal.classList.contains('hidden')) closePPDBModal();
+            if (!document.getElementById('news-modal').classList.contains('hidden')) closeNewsModal();
+        });
+
+        // Link per berita: #berita-judul-berita
+        const slugBerita = i => 'berita-' + newsData[i].title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        const linkBerita = i => location.href.split('#')[0] + '#' + slugBerita(i);
+
         // Modal Berita
         const newsModal = document.getElementById('news-modal');
         function openNewsModal(index) {
             const item = newsData[index];
+            history.replaceState(null, '', '#' + slugBerita(index));
+            const salin = document.getElementById('news-modal-salin');
+            salin.textContent = 'Salin link berita';
+            salin.onclick = () => navigator.clipboard.writeText(linkBerita(index))
+                .then(() => salin.textContent = 'Link tersalin')
+                .catch(() => prompt('Salin link ini:', linkBerita(index)));
             document.getElementById('news-modal-img').src = item.img;
             document.getElementById('news-modal-img').style.objectFit = item.img.endsWith('logo.png') ? 'contain' : 'cover';
             document.getElementById('news-modal-cat').textContent = item.category;
@@ -869,6 +943,7 @@
         }
 
         function closeNewsModal() {
+            history.replaceState(null, '', '#berita');
             newsModal.classList.add('hidden');
             newsModal.classList.remove('flex');
             document.body.style.overflow = '';
@@ -877,6 +952,27 @@
         newsModal.addEventListener('click', (e) => {
             if (e.target === newsModal) closeNewsModal();
         });
+
+        // Seluruh kartu berita bisa diklik, judulnya menjadi link
+        kartuBerita.forEach((kartu, i) => {
+            const judul = kartu.querySelector('h3');
+            const tautan = document.createElement('a');
+            tautan.href = '#' + slugBerita(i);
+            tautan.textContent = judul.textContent;
+            judul.textContent = '';
+            judul.append(tautan);
+            kartu.querySelector('button').remove();
+            kartu.classList.add('cursor-pointer');
+            kartu.onclick = e => { e.preventDefault(); openNewsModal(i); };
+        });
+
+        // Buka berita langsung dari link
+        function bukaDariLink() {
+            const i = newsData.findIndex((_, n) => '#' + slugBerita(n) === location.hash);
+            if (i >= 0) openNewsModal(i);
+        }
+        window.addEventListener('hashchange', bukaDariLink);
+        bukaDariLink();
     </script>
 </body>
 </html>
