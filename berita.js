@@ -3,14 +3,14 @@
 // hapus tanda // di depannya, lalu ganti isinya. Berita paling atas tampil pertama.
 // Urutkan dari tanggal paling baru ke paling lama.
 // Kategori: Kegiatan, Prestasi, atau Pengumuman.
-// Foto: simpan di folder "foto" di sebelah website, lalu tulis img: "foto/nama-foto.jpg"
+// Foto: simpan di folder "foto" di sebelah website, lalu tulis img: "foto/nama-foto.webp"
 // Isi berita diapit tanda ` (backtick), boleh beberapa paragraf.
 //
 // {
 //     category: "Kegiatan",
 //     date: "1 Januari 2027",
 //     title: "Judul berita",
-//     img: "foto/nama-foto.jpg",
+//     img: "foto/nama-foto.webp",
 //     summary: "Satu kalimat ringkasan.",
 //     body: `Isi berita lengkap.`
 // },
@@ -20,7 +20,7 @@ const newsData = [
         category: "Kegiatan",
         date: "18 Desember 2026",
         title: "Pembagian Rapor Semester Ganjil Tahun Pelajaran 2026/2027",
-        img: "foto/penerimaan-rapor.jpeg",
+        img: "foto/penerimaan-rapor.webp",
         summary: "Rapor semester ganjil telah dibagikan pada Jumat, 18 Desember 2026.",
         body: `ABASON – SD Inpres Abason telah menuntaskan rangkaian evaluasi pembelajaran melalui pembagian rapor hasil belajar semester ganjil pada Jumat, 18 Desember 2026. Kegiatan ini menjadi penanda berakhirnya masa belajar semester pertama sekaligus momentum refleksi bagi peserta didik dan orang tua/wali.
 
@@ -36,7 +36,7 @@ Melalui pesan tersebut, pihak sekolah berharap libur semester kali ini dapat dim
         category: "Kegiatan",
         date: "17 Desember 2026",
         title: "SD Inpres Abason Susun RKAS Tahun Anggaran 2027, Prioritaskan Intervensi Rapor Pendidikan",
-        img: "foto/penyusunan-rkas-2027.jpeg",
+        img: "foto/penyusunan-rkas-2027.webp",
         summary: "SD Inpres Abason menyusun RKAS Tahun Anggaran 2027 dengan pagu BOSP Reguler sebesar Rp57.420.000, memprioritaskan intervensi Rapor Pendidikan dan pengembangan perpustakaan.",
         body: `ABASON – SD Inpres Abason menggelar rapat kerja penyusunan Rencana Kegiatan dan Anggaran Sekolah (RKAS) Tahun Anggaran 2027 pada Kamis, 17 Desember 2026. Rapat yang berlangsung di ruang kelas sekolah tersebut diikuti oleh Kepala Sekolah, Bendahara Sekolah, serta seluruh dewan guru.
 
@@ -62,7 +62,7 @@ Melalui penyusunan RKAS yang partisipatif dan transparan ini, SD Inpres Abason b
         category: "Kegiatan",
         date: "26 November 2026",
         title: "27 Siswa SD Inpres Abason Terima Dana Bantuan Program Indonesia Pintar Tahun 2026",
-        img: "foto/penerimaan-pip-2026.jpeg",
+        img: "foto/penerimaan-pip-2026.webp",
         summary: "Sebanyak 27 siswa SD Inpres Abason menerima Dana Bantuan Program Indonesia Pintar (PIP) Tahun Anggaran 2026 dengan total Rp11.700.000 melalui Bank BRI.",
         body: `ABASON – Sebanyak 27 siswa SD Inpres Abason menerima Dana Bantuan Program Indonesia Pintar (PIP) Tahun Anggaran 2026. Penyerahan bantuan tersebut dilaksanakan pada Kamis, 26 November 2026, di ruang kelas SD Inpres Abason, Desa Abason, Kecamatan Totikum, Kabupaten Banggai Kepulauan, dan diterima langsung oleh orang tua/wali murid.
 
@@ -82,7 +82,7 @@ Penyaluran Dana PIP Tahun Anggaran 2026 ini menjadi salah satu bentuk perhatian 
         category: "Prestasi",
         date: "1 Oktober 2026",
         title: "Rapor Pendidikan 2026 Dirilis, Literasi dan Numerasi SD Inpres Abason Melonjak ke Kategori Baik",
-        img: "foto/rapor-pendidikan-2026.jpeg",
+        img: "foto/rapor-pendidikan-2026.webp",
         summary: "Literasi naik dari 58,33% menjadi 91,67% dan numerasi naik dari 50% menjadi 75%, keduanya masuk kategori Baik pada Rapor Pendidikan 2026.",
         body: `ABASON – Rapor Pendidikan Tahun 2026 resmi dirilis pada Kamis, 1 Oktober 2026. Bagi keluarga besar SD Inpres Abason, rilis tahun ini membawa kabar menggembirakan. Dua indikator utama hasil belajar murid, yakni kemampuan literasi dan numerasi, sama-sama mengalami kenaikan signifikan dan kini berada pada kategori Baik.
 
@@ -112,7 +112,7 @@ Dengan capaian Rapor Pendidikan 2026 ini, SD Inpres Abason menunjukkan bahwa sek
         category: "Kegiatan",
         date: "18 September 2026",
         title: "Semangat Gotong Royong, Orang Tua Murid Bangun Pagar SD Inpres Abason",
-        img: "foto/gotong-royong-pagar-2026.jpeg",
+        img: "foto/gotong-royong-pagar-2026.webp",
         summary: "Orang tua murid SD Inpres Abason bergotong royong membuat pagar sekolah secara swadaya pada Jumat, 18 September 2026.",
         body: `ABASON – Semangat kebersamaan kembali ditunjukkan oleh orang tua murid SD Inpres Abason. Pada Jumat, 18 September 2026, para orang tua murid bergotong royong membuat pagar sekolah di halaman SD Inpres Abason.
 
@@ -130,7 +130,7 @@ Kegiatan serupa diharapkan dapat terus berlanjut sebagai budaya kebersamaan anta
         category: "Kegiatan",
         date: "17 Agustus 2026",
         title: "Regu Putri SD Inpres Abason Raih Juara I Lomba Gerak Jalan HUT ke-81 RI Kecamatan Totikum",
-        img: "foto/Regu_Gerak_jalan_Putri_2026.jpeg",
+        img: "foto/Regu_Gerak_jalan_Putri_2026.webp",
         summary: "Regu Putri SD Inpres Abason Raih Juara I Lomba Gerak Jalan HUT ke-81 RI Kecamatan Totikum.",
         body: `TOTIKUM – Semangat kemerdekaan menggema di Kecamatan Totikum, Kabupaten Banggai Kepulauan, pada peringatan Hari Ulang Tahun (HUT) ke-81 Republik Indonesia, Senin (17/8/2026). Dalam rangkaian kegiatan yang digelar panitia kecamatan, Regu Gerak Jalan Putri SD Inpres Abason sukses mencuri perhatian dan keluar sebagai Juara I untuk kategori tingkat Sekolah Dasar (SD) se-Kecamatan Totikum.
 
@@ -147,7 +147,7 @@ Keberhasilan Regu Gerak Jalan Putri SD Inpres Abason menjadi kado manis bagi kel
         category: "Kegiatan",
         date: "27 Juni 2026",
         title: "SD Inpres Abason Gelar Penerimaan Rapor Semester Genap, Tekankan Sinergi Orang Tua dan Sekolah",
-        img: "foto/orangtua_siswa.jpg",
+        img: "foto/orangtua_siswa.webp",
         summary: "SD Inpres Abason Gelar Penerimaan Rapor Semester Genap, Tekankan Sinergi Orang Tua dan Sekolah.",
         body: `ABASON – Suasana penuh kebersamaan dan haru mewarnai kegiatan penerimaan Rapor Semester Genap Tahun Pelajaran 2025/2026 di SD Inpres Abason, Sabtu (27/6/2026). Kegiatan yang digelar di ruang kelas sekolah tersebut dihadiri oleh seluruh orang tua/wali murid, Ketua Komite Sekolah, Pengawas SD, serta dewan guru.
 
@@ -179,7 +179,7 @@ Dengan diterimanya rapor ini, maka secara resmi kegiatan pembelajaran Tahun Pela
         category: "Kegiatan",
         date: "6 Juni 2026",
         title: "Syukuran Kelulusan Kelas VI Tahun Pelajaran 2025/2026",
-        img: "foto/syukuran-kelulusan-2026.jpeg",
+        img: "foto/syukuran-kelulusan-2026.webp",
         summary: "Penuh syukur dan haru, keluarga besar SD Inpres Abason menggelar syukuran atas kelulusan 12 siswa Kelas VI Tahun Pelajaran 2025/2026.",
         body: `ABASON – Keluarga besar SD Inpres Abason menggelar acara syukuran atas kelulusan siswa-siswi Kelas VI Tahun Pelajaran 2025/2026, Sabtu (6/6/2026). Kegiatan yang berlangsung sederhana namun penuh kekhidmatan di ruang kelas sekolah tersebut dihadiri oleh Kepala Sekolah, dewan guru, Ketua Komite, tokoh masyarakat, serta orang tua/wali murid.
 
@@ -203,7 +203,7 @@ Dengan digelarnya syukuran ini, diharapkan para lulusan dapat melanjutkan pendid
         category: "Prestasi",
         date: "Prestasi Sekolah",
         title: "Lolos OSN Matematika dan IPA Tingkat Kabupaten",
-        img: "foto/logo.png",
+        img: "foto/logo.webp",
         summary: "Siswa kami lolos OSN tingkat kabupaten pada mata pelajaran Matematika dan IPA.",
         body: `Siswa SD Inpres Abason lolos Lomba OSN tingkat Kabupaten untuk mata pelajaran Matematika dan Ilmu Pengetahuan Alam (IPA).`
     },

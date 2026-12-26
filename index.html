@@ -5,14 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SD Inpres Abason | Cerdas, Berakhlak, Berbudaya</title>
     <meta name="description" content="Portal resmi SD Inpres Abason, Totikum, Banggai Kepulauan: profil, berita, kalender pendidikan, galeri, dan info SPMB.">
-    <!-- Pratinjau WhatsApp/Facebook: ganti GANTI-DENGAN-DOMAIN dengan alamat website -->
+    <link rel="canonical" href="https://sdninpresabason-sudo.github.io/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="id_ID">
     <meta property="og:title" content="SD Inpres Abason | Cerdas, Berakhlak, Berbudaya">
     <meta property="og:description" content="Portal resmi SD Inpres Abason, Totikum, Banggai Kepulauan: profil, berita, kalender pendidikan, galeri, dan info SPMB.">
-    <meta property="og:url" content="https://GANTI-DENGAN-DOMAIN/">
-    <meta property="og:image" content="https://GANTI-DENGAN-DOMAIN/foto/penerimaan-rapor.jpg">
-    <link rel="icon" type="image/png" href="foto/logo.png">
+    <meta property="og:url" content="https://sdninpresabason-sudo.github.io/">
+    <meta property="og:image" content="https://sdninpresabason-sudo.github.io/foto/penerimaan-rapor.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SD Inpres Abason | Cerdas, Berakhlak, Berbudaya">
+    <meta name="twitter:description" content="Portal resmi SD Inpres Abason, Totikum, Banggai Kepulauan: profil, berita, kalender pendidikan, galeri, dan info SPMB.">
+    <meta name="twitter:image" content="https://sdninpresabason-sudo.github.io/foto/penerimaan-rapor.webp">
+    <link rel="icon" type="image/png" href="foto/logo.webp">
+    <link rel="preload" as="image" href="foto/halamanfoto.webp" type="image/webp">
 
     <!-- Google Fonts: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,8 +25,34 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Lucide Icons (CDN) -->
-    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
     <link rel="stylesheet" href="style.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "School",
+      "name": "SD Inpres Abason",
+      "alternateName": "SDN Inpres Abason",
+      "url": "https://sdninpresabason-sudo.github.io/",
+      "logo": "https://sdninpresabason-sudo.github.io/foto/logo.webp",
+      "image": "https://sdninpresabason-sudo.github.io/foto/halamanfoto.webp",
+      "telephone": "+6285322672446",
+      "email": "sdninpresabason@gmail.com",
+      "identifier": "40200271",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Jl. Raya Abason, RT 08 Dusun 4",
+        "addressLocality": "Desa Abason, Kecamatan Totikum",
+        "addressRegion": "Kabupaten Banggai Kepulauan, Sulawesi Tengah",
+        "postalCode": "94884",
+        "addressCountry": "ID"
+      },
+      "sameAs": [
+        "https://www.facebook.com/profile.php?id=61590364624921",
+        "https://maps.app.goo.gl/FoX1Y6RbXWzQJPhe9"
+      ]
+    }
+    </script>
 
     <style>
         /* Animasi mengambang halus */
@@ -51,7 +82,7 @@
             <div class="flex items-center justify-between h-20">
                 <!-- Logo SD Inpres Abason -->
                 <a href="#beranda" class="flex items-center gap-3 group">
-                    <img src="foto/logo.png" alt="Logo SD Inpres Abason" class="w-14 h-14 shrink-0">
+                    <img src="foto/logo.webp" alt="Logo SD Inpres Abason" width="56" height="56" class="w-14 h-14 shrink-0">
                     <div>
                         <span class="block font-display font-extrabold text-xl text-royalSD-dark leading-tight tracking-tight">SD Inpres Abason</span>
                         <span class="block text-[11px] font-bold text-skyBrand tracking-wider uppercase">Cerdas, Berakhlak, Berbudaya</span>
@@ -103,6 +134,7 @@
         </div>
     </header>
 
+    <main>
     <!-- 2. HERO SECTION -->
     <section id="beranda" class="relative pt-32 pb-24 lg:pt-40 lg:pb-32 bg-gradient-to-br from-sky-50 via-white to-blue-50 overflow-hidden">
         <!-- Dekorasi Bentuk Bulat Lembut -->
@@ -142,9 +174,10 @@
                 <div class="lg:col-span-6 relative">
                     <div class="relative mx-auto max-w-lg lg:max-w-none">
                         <div class="relative rounded-[2.5rem] overflow-hidden border-8 border-white shadow-2xl aspect-[4/3] bg-sky-100">
-                            <img src="foto/halamanfoto.jpeg"
+                            <img src="foto/halamanfoto.webp"
                                  onerror="this.onerror=null; this.src='https://placehold.co/800x600/0284c7/FFFFFF?text=Kegiatan+Belajar+SD+Inpres+Abason'"
                                  alt="Kegiatan Belajar Mengajar SD Inpres Abason"
+                                 width="800" height="600" loading="eager"
                                  class="w-full h-full object-cover">
                             <div class="absolute inset-0 bg-gradient-to-t from-royalSD-dark/40 via-transparent to-transparent"></div>
                         </div>
@@ -228,7 +261,7 @@
                     <div class="relative mx-auto max-w-sm">
                         <div class="absolute -inset-4 bg-gradient-to-tr from-skyBrand/20 to-sunGold/25 rounded-[2.5rem] -rotate-3"></div>
                         <div class="relative rounded-[2rem] overflow-hidden border-4 border-white shadow-xl aspect-[4/5] bg-slate-100">
-                            <img src="foto/kepala-sekolah.jpg" alt="Rohayati, S.Pd.SD, Kepala SD Inpres Abason" class="w-full h-full object-cover object-top">
+                            <img src="foto/kepala-sekolah.webp" alt="Rohayati, S.Pd.SD, Kepala SD Inpres Abason" width="640" height="800" loading="lazy" class="w-full h-full object-cover object-top">
                         </div>
                         <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm rounded-2xl p-4 shadow-lg border border-sky-100 text-center">
                             <h4 class="font-display font-extrabold text-royalSD-dark text-lg">Ibu Rohayati, S.Pd.SD</h4>
@@ -466,6 +499,8 @@
         </div>
     </section>
 
+    </main>
+
     <!-- 9. FOOTER LENGKAP -->
     <footer id="kontak" class="bg-royalSD-dark text-sky-100 pt-16 pb-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -473,7 +508,7 @@
                 <!-- Identitas -->
                 <div class="space-y-4">
                     <div class="flex items-center gap-3">
-                        <img src="foto/logo.png" alt="Logo SD Inpres Abason" class="w-14 h-14 shrink-0">
+                        <img src="foto/logo.webp" alt="Logo SD Inpres Abason" width="56" height="56" loading="lazy" class="w-14 h-14 shrink-0">
                         <div>
                             <span class="font-display font-extrabold text-xl text-white block leading-none">SD Inpres Abason</span>
                             <span class="text-sunGold text-xs font-bold uppercase tracking-wider">Cerdas, Berakhlak, Berbudaya</span>
@@ -585,7 +620,7 @@
             <button onclick="closeNewsModal()" aria-label="Tutup" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-slate-700 flex items-center justify-center shadow cursor-pointer">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
-            <img id="news-modal-img" src="" alt="Gambar Berita" class="w-full h-56 object-cover bg-sky-100">
+            <img id="news-modal-img" src="" alt="Gambar Berita" width="800" height="448" loading="lazy" class="w-full h-56 object-cover bg-sky-100">
             <div class="p-6 sm:p-8 overflow-y-auto space-y-4">
                 <div class="flex items-center gap-3 text-xs font-bold">
                     <span id="news-modal-cat" class="px-3 py-1 rounded-full bg-skyBrand-light text-skyBrand"></span>
@@ -640,6 +675,9 @@
             card.querySelectorAll('[data-f]').forEach(el => el.textContent = item[el.dataset.f]);
             const img = card.querySelector('img');
             img.alt = item.title;
+            img.loading = 'lazy';
+            img.width = 600;
+            img.height = 400;
             img.onerror = () => { img.onerror = null; img.src = 'https://placehold.co/600x400/0284c7/FFFFFF?text=Berita'; };
             img.src = item.img;
             if (item.img.endsWith('logo.png')) img.classList.replace('object-cover', 'object-contain');
@@ -675,6 +713,9 @@
                 </div>`;
             const img = kotak.querySelector('img');
             img.alt = item.judul;
+            img.loading = 'lazy';
+            img.width = 500;
+            img.height = 500;
             img.onerror = () => { img.onerror = null; img.src = 'https://placehold.co/500x500/0284c7/FFFFFF?text=Foto+belum+ada'; };
             img.src = item.img;
             kotak.querySelector('p').textContent = item.judul;
