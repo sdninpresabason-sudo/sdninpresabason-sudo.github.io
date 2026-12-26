@@ -79,6 +79,28 @@ Pihak sekolah mengingatkan kepada seluruh orang tua/wali penerima agar dana PIP 
 Penyaluran Dana PIP Tahun Anggaran 2026 ini menjadi salah satu bentuk perhatian pemerintah terhadap pemerataan pendidikan, khususnya bagi anak-anak di Desa Abason, agar mereka memperoleh kesempatan yang sama untuk mengenyam pendidikan yang layak.`
     },
     {
+        category: "Kegiatan",
+        date: "19 November 2026",
+        title: "SD Inpres Abason Terima Bantuan SIMENULIS, 21 Paket untuk Siswa Kelas I dan II",
+        img: "foto/bantuan-simenulis-2026.jpeg",
+        summary: "SD Inpres Abason menerima Bantuan SIMENULIS Tahun Anggaran 2026 dari Kemendikdasmen sebanyak 21 paket buku dan alat tulis untuk murid kelas I dan kelas II.",
+        body: `ABASON – SD Inpres Abason menerima Bantuan Pemerintah Sarana Keterampilan Menulis Sekolah Dasar atau SIMENULIS Tahun Anggaran 2026 dari Kementerian Pendidikan Dasar dan Menengah (Kemendikdasmen). Bantuan tersebut diterima pada Kamis, 19 November 2026, sebanyak 21 paket yang diperuntukkan bagi murid kelas I dan kelas II.
+
+SIMENULIS adalah program Bantuan Pemerintah Sarana Keterampilan Menulis Sekolah Dasar Tahun Anggaran 2026 dari Kemendikdasmen yang menyediakan paket buku dan alat tulis untuk murid kelas I dan kelas II SD, atau Fase A pada mata pelajaran Bahasa Indonesia. Bantuan ini disalurkan secara transparan melalui Sistem Informasi Pengadaan di Sekolah (SIPLah), agar sekolah membelanjakan perlengkapan sesuai kebutuhan tanpa potongan.
+
+Sekolah penerima bantuan ini adalah sekolah yang terdata di Dapodik, merupakan penerima BOSP Reguler 2026, dan memiliki murid aktif kelas I dan/atau kelas II berdasarkan data cutoff 30 Juni 2026. Secara nasional, program SIMENULIS menyasar 147.743 SD negeri dan swasta di 38 provinsi dan 514 kabupaten/kota di seluruh Indonesia, termasuk SD Inpres Abason di Kabupaten Banggai Kepulauan.
+
+Setiap paket bantuan yang diterima murid berisi buku latihan menulis ukuran B5, yang terdiri dari buku bergaris dua sebanyak 3 buah, buku halus kasar atau bergaris tiga/lima sebanyak 3 buah, buku polos/gambar sebanyak 1 buah, dan buku kotak sedang sebanyak 1 buah.
+
+Selain buku, paket tersebut juga dilengkapi alat tulis pendukung berupa pensil grafit segitiga 2B sebanyak 3 buah, penghapus sebanyak 2 buah, rautan tertutup sebanyak 1 buah, penggaris 30 cm sebanyak 1 buah, serta pensil warna 12 warna sebanyak 1 set.
+
+Bantuan ini diharapkan dapat mendukung keterampilan menulis permulaan murid kelas I dan kelas II, mulai dari melatih memegang pensil dengan benar, menulis huruf dan angka mengikuti garis, hingga menuangkan gagasan melalui gambar dan tulisan sederhana.
+
+Dengan adanya paket buku dan alat tulis ini, orang tua murid juga terbantu karena tidak perlu lagi membeli perlengkapan menulis secara terpisah. Murid pun dapat belajar menulis dengan lebih semangat karena memiliki perlengkapan yang lengkap dan seragam.
+
+Pihak sekolah mengingatkan agar seluruh murid penerima menjaga dan memanfaatkan bantuan SIMENULIS ini dengan sebaik-baiknya untuk kegiatan belajar, baik di sekolah maupun di rumah, sehingga tujuan program untuk meningkatkan keterampilan menulis anak Indonesia sejak dini dapat tercapai.`
+    },
+    {
         category: "Prestasi",
         date: "1 Oktober 2026",
         title: "Rapor Pendidikan 2026 Dirilis, Literasi dan Numerasi SD Inpres Abason Melonjak ke Kategori Baik",
