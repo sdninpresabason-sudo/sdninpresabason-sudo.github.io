@@ -4,8 +4,8 @@
 // Tambah foto: salin satu baris, tempel di bawahnya, lalu ubah.
 
 const galeriData = [
-    { img: "foto/komite_Guru2.jpg", judul: "Guru dan Komite" },
+    { img: "foto/komite_Guru2.jpeg", judul: "Guru dan Komite" },
     { img: "foto/belajar.jpeg", judul: "Bimbingan Guru & Diskusi" },
     { img: "foto/pesertalomba.jpeg", judul: "Ekstrakurikuler Seni" },
-    { img: "foto/halamanfoto.jpeg", judul: "Pojok Baca & Literasi" },
+    { img: "foto/Ibu-guru-sdinpabason.jpeg", judul: "Pendamping" },
 ];
