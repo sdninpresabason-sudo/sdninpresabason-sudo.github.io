@@ -24,8 +24,8 @@
     "name": "SD Inpres Abason",
     "alternateName": "SDN Inpres Abason",
     "url": "https://sdninpresabason-sudo.github.io/",
-    "logo": "https://github.io",
-    "image": "https://github.io",
+    "logo": "https://sdninpresabason-sudo.github.io/foto/logo.png",
+    "image": "https://sdninpresabason-sudo.github.io/foto/penerimaan-rapor.jpeg",
     "telephone": "+6285322672446",
     "email": "sdninpresabason@gmail.com",
     "address": {
@@ -60,6 +60,19 @@
             background-image: radial-gradient(rgba(2, 132, 199, 0.12) 1.5px, transparent 1.5px);
             background-size: 24px 24px;
         }
+    
+        .kisi { display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); }
+        #galeri-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr)); }
+        #galeri-grid > div, .rasio32 { aspect-ratio:3/2; }
+        #galeri-grid > div > div { opacity:1; pointer-events:none; }
+        #beranda img + div { pointer-events:none; }
+        #beranda img, #profil img, #guru img, #galeri img, .rasio32 img, #news-modal-img { cursor:zoom-in; }
+        #lainnya { position:relative; }
+        #lainnya summary { list-style:none; white-space:nowrap; }
+        #lainnya > div { position:absolute; right:0; top:2rem; width:11rem; }
+        #foto-dialog { margin:auto; border:0; border-radius:1rem; padding:.75rem; width:min(94vw,56rem); }
+        #foto-dialog::backdrop { background:rgba(15,23,42,.85); }
+        #foto-dialog img { width:100%; max-height:72vh; object-fit:contain; }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased overflow-x-hidden">
@@ -78,15 +91,17 @@
                 </a>
 
                 <!-- Menu Navigasi Desktop -->
-                <nav class="hidden xl:flex items-center gap-5">
+                <nav class="hidden xl:flex items-center gap-3">
                     <a href="#beranda" class="text-sm font-bold text-skyBrand transition-colors">Beranda</a>
                     <a href="#profil" class="text-sm font-semibold text-slate-600 hover:text-skyBrand transition-colors">Profil</a>
+                    <a href="#guru" class="text-sm font-semibold text-slate-600 hover:text-skyBrand transition-colors">Guru</a>
                     <a href="#program" class="text-sm font-semibold text-slate-600 hover:text-skyBrand transition-colors">Program</a>
                     <a href="#berita" class="text-sm font-semibold text-slate-600 hover:text-skyBrand transition-colors">Berita & Kegiatan</a>
                     <a href="#kalender" class="text-sm font-semibold text-slate-600 hover:text-skyBrand transition-colors">Kalender</a>
                     <a href="#galeri" class="text-sm font-semibold text-slate-600 hover:text-skyBrand transition-colors">Galeri</a>
-                    <a href="#data" class="text-sm font-semibold text-slate-600 hover:text-skyBrand transition-colors">Data Sekolah</a>
+                    <a href="#sarpras" class="text-sm font-semibold text-slate-600 hover:text-skyBrand transition-colors">Sarana</a>
                     <a href="#kontak" class="text-sm font-semibold text-slate-600 hover:text-skyBrand transition-colors">Kontak</a>
+                    <details id="lainnya"><summary class="text-sm font-semibold text-slate-600 hover:text-skyBrand transition-colors cursor-pointer">Lainnya</summary><div class="bg-white rounded-xl shadow-xl border border-sky-100 p-3 space-y-2"><a href="#data" class="block text-sm font-semibold text-slate-600 hover:text-skyBrand transition-colors">Data Sekolah</a><a href="#perangkat" class="text-sm font-semibold text-slate-600 hover:text-skyBrand transition-colors">Perangkat Ajar</a><a href="#aplikasi" class="text-sm font-semibold text-slate-600 hover:text-skyBrand transition-colors">Aplikasi</a></div></details>
                 </nav>
 
                 <!-- Tombol CTA & Mobile Toggle -->
@@ -112,7 +127,10 @@
             <a href="#berita" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-slate-600 hover:bg-sky-50 hover:text-skyBrand">Berita & Kegiatan</a>
             <a href="#kalender" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-slate-600 hover:bg-sky-50 hover:text-skyBrand">Kalender</a>
             <a href="#galeri" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-slate-600 hover:bg-sky-50 hover:text-skyBrand">Galeri</a>
+            <a href="#sarpras" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-slate-600 hover:bg-sky-50 hover:text-skyBrand">Sarana</a>
             <a href="#data" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-slate-600 hover:bg-sky-50 hover:text-skyBrand">Data Sekolah</a>
+            <a href="#perangkat" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-slate-600 hover:bg-sky-50 hover:text-skyBrand">Perangkat Ajar</a>
+            <a href="#aplikasi" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-slate-600 hover:bg-sky-50 hover:text-skyBrand">Aplikasi</a>
             <a href="#kontak" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-slate-600 hover:bg-sky-50 hover:text-skyBrand">Kontak</a>
             <div class="pt-2">
                 <button onclick="location.hash='spmb'; closeMobileMenu();" class="w-full flex items-center justify-center gap-2 bg-sunGold hover:bg-sunGold-hover text-slate-900 font-extrabold py-3.5 rounded-xl shadow-gold transition-all cursor-pointer">
@@ -457,6 +475,27 @@
         </div>
     </section>
 
+    <section id="sarpras" class="py-20 bg-white border-t border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-royalSD-dark text-center mb-10">Sarana & Prasarana</h2>
+            <div id="sarpras-grid" class="kisi"></div>
+        </div>
+    </section>
+
+    <section id="perangkat" class="py-20 bg-slate-50 border-t border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-royalSD-dark text-center mb-10">Perangkat Pembelajaran</h2>
+            <div id="perangkat-grid" class="kisi"></div>
+        </div>
+    </section>
+
+    <section id="aplikasi" class="py-20 bg-white border-t border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-royalSD-dark text-center mb-10">Aplikasi</h2>
+            <div id="aplikasi-grid" class="kisi"></div>
+        </div>
+    </section>
+
     <!-- DATA SEKOLAH (TERKUNCI) -->
     <section id="data" class="py-20 bg-white border-t border-slate-200">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
@@ -556,6 +595,9 @@
                         <li><a href="#kalender" class="hover:text-sunGold transition-colors">Kalender Pendidikan</a></li>
                         <li><a href="#galeri" class="hover:text-sunGold transition-colors">Galeri Kegiatan</a></li>
                         <li><a href="#data" class="hover:text-sunGold transition-colors">Data Sekolah</a></li>
+                        <li><a href="#perangkat" class="hover:text-sunGold transition-colors">Perangkat Ajar</a></li>
+                        <li><a href="#aplikasi" class="hover:text-sunGold transition-colors">Aplikasi</a></li>
+                        <li><a href="#sarpras" class="hover:text-sunGold transition-colors">Sarana</a></li>
                     </ul>
                 </div>
 
@@ -665,6 +707,8 @@
     </div>
 
     <!-- JAVASCRIPT INTERAKTIVITAS -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+    <script src="tambahan.js"></script>
     <script src="berita.js"></script>
     <script src="galeri.js"></script>
     <script src="guru.js"></script>
@@ -782,7 +826,7 @@
         });
 
         // Kalender dibuat otomatis dari kalender.js
-        const warnaAgenda = { Libur: 'bg-red-100 text-red-700', Ujian: 'bg-amber-100 text-amber-800', Rapor: 'bg-blue-100 text-blue-800', Kegiatan: 'bg-emerald-100 text-emerald-800' };
+        const warnaAgenda = { Libur: 'bg-red-100 text-red-700', Ujian: 'bg-amber-100 text-amber-800', Rapor: 'bg-emerald-100 text-emerald-800', Kegiatan: 'bg-blue-100 text-blue-800' };
         kalenderData.forEach(({ bulan, agenda }) => {
             const kartu = document.createElement('div');
             kartu.className = 'bg-white rounded-2xl p-5 border border-slate-200';
@@ -999,6 +1043,50 @@
         }
         window.addEventListener('hashchange', bukaDariLink);
         bukaDariLink();
+    </script>
+<dialog id="foto-dialog" aria-label="Pratinjau foto">
+        <img alt="">
+        <div class="flex gap-3 pt-3">
+            <a id="foto-unduh" class="flex-1 text-center bg-royalSD text-white font-bold py-3 rounded-xl">Unduh foto</a>
+            <button type="button" class="flex-1 bg-slate-100 font-bold py-3 rounded-xl cursor-pointer" onclick="this.closest('dialog').close()">Tutup</button>
+        </div>
+    </dialog>
+    <script>
+        // Sarana, perangkat, dan aplikasi dari tambahan.js
+        sarprasData.forEach(x => {
+            const f = document.createElement('figure');
+            f.innerHTML = '<div class="rasio32 rounded-2xl overflow-hidden bg-slate-100 flex items-center justify-center text-sm text-slate-500"><img class="w-full h-full object-cover" loading="lazy"></div><figcaption class="font-bold text-royalSD-dark text-center mt-3"></figcaption>';
+            const img = f.querySelector('img');
+            img.alt = x.judul;
+            img.onerror = () => img.replaceWith('Foto belum ada');
+            img.src = x.img;
+            f.querySelector('figcaption').textContent = x.judul;
+            document.getElementById('sarpras-grid').append(f);
+        });
+        [['perangkat-grid', perangkatData], ['aplikasi-grid', aplikasiData]].forEach(([id, data]) => data.forEach(x => {
+            const a = document.createElement(x.link ? 'a' : 'div');
+            a.className = 'block p-4 rounded-xl border border-slate-200 bg-white font-semibold';
+            a.textContent = x.link ? x.judul : x.judul + ' (belum tersedia)';
+            if (x.link) { a.href = x.link; a.target = '_blank'; a.rel = 'noopener'; }
+            document.getElementById(id).append(a);
+        }));
+
+        // Klik foto: perbesar, lalu unduh
+        const fotoDialog = document.getElementById('foto-dialog');
+        document.addEventListener('click', e => {
+            const menu = document.getElementById('lainnya');
+            if (!e.target.closest('#lainnya summary')) menu.open = false;
+            const img = e.target.closest('#beranda img, #profil img, #guru img, #galeri img, #sarpras img, #news-modal-img');
+            if (!img || !img.naturalWidth || img.src.includes('placehold.co')) return;
+            fotoDialog.querySelector('img').src = img.src;
+            fotoDialog.querySelector('img').alt = img.alt;
+            const unduh = document.getElementById('foto-unduh');
+            unduh.href = img.src;
+            unduh.download = img.src.split('/').pop();
+            fotoDialog.showModal();
+        });
+        fotoDialog.addEventListener('click', e => { if (e.target === fotoDialog) fotoDialog.close(); });
+        fotoDialog.addEventListener('keydown', e => e.stopPropagation());
     </script>
 </body>
 </html>
