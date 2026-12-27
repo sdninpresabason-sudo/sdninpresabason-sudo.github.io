@@ -4,6 +4,7 @@
 // Tambah foto: salin satu baris, tempel di bawahnya, lalu ubah.
 
 const galeriData = [
+    {"img":"foto/regu-putri-2026-2-1798391359000.jpg","judul":"Regu-Putri-2026-2"},
     {"img":"foto/gerak-jalan-hut-ri-2026-1798391203268.jpg","judul":"Gerak-Jalan-HUT-RI-2026"},
     { img: "foto/komite_Guru2.jpeg", judul: "Guru dan Komite" },
     { img: "foto/belajar.jpeg", judul: "Bimbingan Guru & Diskusi" },
