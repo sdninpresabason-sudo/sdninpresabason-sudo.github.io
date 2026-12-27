@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin SD Inpres Abason</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:32rem;margin:auto;padding:1rem;background:#f8fafc;color:#1e293b}
+label{display:block;font-weight:600;margin-top:.8rem}
+input,select,textarea,button{width:100%;box-sizing:border-box;font:inherit;padding:.7rem;margin-top:.3rem;border:1px solid #cbd5e1;border-radius:.6rem}
+button{background:#1e3a8a;color:#fff;font-weight:700;margin-top:1.2rem;cursor:pointer}
+button:disabled{opacity:.5}
+#status{font-weight:600;white-space:pre-line}
+</style>
+</head>
+<body>
+<h1>Unggah foto dan berita</h1>
+<form id="f">
+<label>Repositori <input id="repo" value="sdninpresabason-sudo/sdninpresabason-sudo.github.io" required></label>
+<label>Token GitHub <input id="token" type="password" required autocomplete="off"></label>
+<label>Jenis <select id="jenis"><option value="galeri">Foto galeri (3:2)</option><option value="berita">Berita</option></select></label>
+<label>Foto <input id="foto" type="file" accept="image/*" required></label>
+<label>Judul <input id="judul" required maxlength="150"></label>
+<div id="khusus" hidden>
+<label>Kategori <select id="kategori"><option>Kegiatan</option><option>Prestasi</option><option>Pengumuman</option></select></label>
+<label>Tanggal <input id="tanggal" type="date"></label>
+<label>Ringkasan (satu kalimat) <input id="ringkas"></label>
+<label>Isi berita <textarea id="isi" rows="8"></textarea></label>
+</div>
+<button id="kirim">Unggah</button>
+</form>
+<p id="status" role="status"></p>
+<script>
+const $ = id => document.getElementById(id);
+const SITUS = 'https://sdninpresabason-sudo.github.io/';
+$('jenis').onchange = () => {
+    const berita = $('jenis').value === 'berita';
+    $('khusus').hidden = !berita;
+    ['tanggal', 'ringkas', 'isi'].forEach(i => $(i).required = berita);
+};
+
+async function api(path, data) {
+    const r = await fetch(`https://api.github.com/repos/${$('repo').value.trim()}/contents/${path}`, {
+        method: data ? 'PUT' : 'GET',
+        cache: 'no-store',
+        headers: { Authorization: 'Bearer ' + $('token').value.trim(), Accept: 'application/vnd.github+json' },
+        body: data && JSON.stringify(data)
+    });
+    if (!r.ok) throw new Error(`GitHub menolak (${r.status}) pada ${path}. Periksa token dan nama repositori.`);
+    return r.json();
+}
+const keBase64 = teks => btoa(Array.from(new TextEncoder().encode(teks), b => String.fromCharCode(b)).join(''));
+const dariBase64 = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g, '')), c => c.charCodeAt(0)));
+const aman = t => t.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// Kecilkan foto; untuk galeri dipotong tengah menjadi 3:2
+async function olahFoto(file, galeri) {
+    const g = await createImageBitmap(file);
+    let w = g.width, h = g.height;
+    if (galeri) { if (w / h > 1.5) w = h * 1.5; else h = w / 1.5; }
+    const skala = Math.min(1, 1200 / w);
+    const c = document.createElement('canvas');
+    c.width = Math.round(w * skala);
+    c.height = Math.round(h * skala);
+    c.getContext('2d').drawImage(g, (g.width - w) / 2, (g.height - h) / 2, w, h, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.82).split(',')[1];
+}
+
+$('f').onsubmit = async e => {
+    e.preventDefault();
+    const status = t => $('status').textContent = t;
+    const berita = $('jenis').value === 'berita';
+    const judul = $('judul').value.trim();
+    const slug = judul.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    if (!slug) return status('Judul harus berisi huruf atau angka.');
+    $('kirim').disabled = true;
+    try {
+        status('Membaca data...');
+        const berkas = berita ? 'berita.js' : 'galeri.js';
+        const nama = berita ? 'newsData' : 'galeriData';
+        const lama = await api(berkas);
+        const kode = dariBase64(lama.content);
+        const pola = new RegExp(`const\\s+${nama}\\s*=\\s*\\[`, 'g');
+        // Ambil kecocokan terakhir, karena komentar petunjuk juga menyebut baris ini
+        const cocok = [...kode.matchAll(pola)].pop();
+        if (!cocok) throw new Error('Format ' + berkas + ' tidak dikenali.');
+        if (berita && new Function(kode + '; return newsData;')().some(x => x.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') === slug))
+            throw new Error('Judul berita ini sudah ada.');
+
+        const img = `foto/${slug.slice(0, 50)}-${Date.now()}.jpg`;
+        const data = berita ? {
+            category: $('kategori').value,
+            date: new Date($('tanggal').value + 'T00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }),
+            title: judul, img, summary: $('ringkas').value.trim(), body: $('isi').value.trim()
+        } : { img, judul };
+        const posisi = cocok.index + cocok[0].length;
+        const baru = kode.slice(0, posisi) + '\n    ' + JSON.stringify(data) + ',' + kode.slice(posisi);
+        new Function(baru); // pastikan berkas tetap sah
+
+        status('Mengunggah foto...');
+        await api(img, { message: 'Tambah foto: ' + judul, content: await olahFoto($('foto').files[0], !berita) });
+        status('Memperbarui ' + berkas + '...');
+        await api(berkas, { message: 'Tambah: ' + judul, content: keBase64(baru), sha: lama.sha });
+
+        if (berita) {
+            status('Membuat halaman pratinjau...');
+            const halaman = `<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8">
+<title>${aman(judul)}</title>
+<meta property="og:type" content="article">
+<meta property="og:title" content="${aman(judul)}">
+<meta property="og:description" content="${aman(data.summary)}">
+<meta property="og:image" content="${SITUS + img}">
+<meta property="og:url" content="${SITUS}berita/${slug}.html">
+<script>location.replace('../#berita-${slug}')<\/script>
+</head><body><a href="../#berita-${slug}">Baca berita</a></body></html>`;
+            await api(`berita/${slug}.html`, { message: 'Halaman berita: ' + judul, content: keBase64(halaman) });
+        }
+        ['foto', 'judul', 'ringkas', 'isi'].forEach(i => $(i).value = '');
+        status('Berhasil. Website diperbarui dalam beberapa menit.');
+    } catch (err) {
+        status('Gagal: ' + err.message);
+    } finally {
+        $('kirim').disabled = false;
+    }
+};
+</script>
+</body>
+</html>
