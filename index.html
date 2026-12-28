@@ -1150,4 +1150,41 @@
             const r = area.getBoundingClientRect();
             return [cx - r.left - r.width / 2, cy - r.top - r.height / 2];
         };
-        const resetZoom =
+        const resetZoom = () => { jari.clear(); zoom(1); };
+        area.addEventListener('pointerdown', e => {
+            area.setPointerCapture(e.pointerId);
+            if (!jari.size) gerak = 0;
+            jari.set(e.pointerId, [e.clientX, e.clientY]);
+        });
+        area.addEventListener('pointermove', e => {
+            const lama = jari.get(e.pointerId);
+            if (!lama) return;
+            const sebelum = [...jari.values()];
+            jari.set(e.pointerId, [e.clientX, e.clientY]);
+            const sesudah = [...jari.values()];
+            const dx = e.clientX - lama[0], dy = e.clientY - lama[1];
+            gerak += Math.abs(dx) + Math.abs(dy);
+            if (sesudah.length === 1) { x += dx; y += dy; terapkan(); return; }
+            gerak = 99;
+            const jarak = p => Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]);
+            x += dx / 2; y += dy / 2;
+            zoom(skala * jarak(sesudah) / (jarak(sebelum) || 1), ...titik((sesudah[0][0] + sesudah[1][0]) / 2, (sesudah[0][1] + sesudah[1][1]) / 2));
+        });
+        area.addEventListener('pointerup', e => {
+            if (jari.delete(e.pointerId) && !jari.size && gerak < 8) zoom(skala > 1 ? 1 : 2.5, ...titik(e.clientX, e.clientY));
+        });
+        area.addEventListener('pointercancel', e => jari.delete(e.pointerId));
+        area.addEventListener('wheel', e => {
+            e.preventDefault();
+            zoom(skala * (e.deltaY < 0 ? 1.2 : 1 / 1.2), ...titik(e.clientX, e.clientY));
+        }, { passive: false });
+        document.querySelectorAll('#foto-zoom button').forEach(b => b.onclick = () => {
+            const f = Number(b.dataset.zoom);
+            zoom(f ? skala * f : 1);
+        });
+        fotoDialog.addEventListener('close', resetZoom);
+        fotoDialog.addEventListener('click', e => { if (e.target === fotoDialog) fotoDialog.close(); });
+        fotoDialog.addEventListener('keydown', e => e.stopPropagation());
+    </script>
+</body>
+</html>
