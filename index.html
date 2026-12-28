@@ -72,6 +72,11 @@
         #lainnya > div { position:absolute; right:0; top:2rem; width:11rem; }
         #foto-dialog { margin:auto; border:0; border-radius:1rem; padding:.75rem; width:min(94vw,56rem); }
         #foto-dialog::backdrop { background:rgba(15,23,42,.85); }
+        header nav a[aria-current], #mobile-menu a[aria-current] { color:#0284c7; font-weight:800; }
+        #mobile-menu a[aria-current] { background:#f0f9ff; }
+        #mobile-menu { max-height:calc(100vh - 5rem); overflow-y:auto; }
+        body.bukan-beranda { padding-top:5rem; }
+        body.bukan-beranda > section { border:0; margin-top:0; min-height:60vh; }
         #foto-area { overflow:hidden; touch-action:none; position:relative; border-radius:.5rem; }
         #foto-dialog img { width:100%; max-height:72vh; object-fit:contain; user-select:none; -webkit-user-drag:none; cursor:zoom-in; }
         #foto-dialog img.diperbesar { cursor:grab; }
@@ -96,7 +101,7 @@
 
                 <!-- Menu Navigasi Desktop -->
                 <nav class="hidden xl:flex items-center gap-3">
-                    <a href="#beranda" class="text-sm font-bold text-skyBrand transition-colors">Beranda</a>
+                    <a href="#beranda" class="text-sm font-semibold text-slate-600 hover:text-skyBrand transition-colors">Beranda</a>
                     <a href="#profil" class="text-sm font-semibold text-slate-600 hover:text-skyBrand transition-colors">Profil</a>
                     <a href="#guru" class="text-sm font-semibold text-slate-600 hover:text-skyBrand transition-colors">Guru</a>
                     <a href="#program" class="text-sm font-semibold text-slate-600 hover:text-skyBrand transition-colors">Program</a>
@@ -124,7 +129,7 @@
 
         <!-- Menu Dropdown Mobile -->
         <div id="mobile-menu" class="hidden xl:hidden bg-white border-t border-sky-100 px-4 pt-3 pb-6 space-y-2 shadow-xl">
-            <a href="#beranda" class="mobile-link block px-4 py-3 rounded-xl font-bold text-skyBrand bg-sky-50">Beranda</a>
+            <a href="#beranda" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-slate-600 hover:bg-sky-50 hover:text-skyBrand">Beranda</a>
             <a href="#profil" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-slate-600 hover:bg-sky-50 hover:text-skyBrand">Profil</a>
             <a href="#guru" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-slate-600 hover:bg-sky-50 hover:text-skyBrand">Guru & Tendik</a>
             <a href="#program" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-slate-600 hover:bg-sky-50 hover:text-skyBrand">Program</a>
@@ -1080,6 +1085,32 @@
             document.getElementById(id).append(a);
         }));
 
+        // Setiap menu tampil sebagai satu halaman sendiri
+        // Bagian tanpa id (statistik dan ajakan SPMB) ikut halaman Beranda
+        const bagian = [...document.querySelectorAll('body > section')];
+        function tampilkanHalaman() {
+            let nama = location.hash.slice(1);
+            if (nama.startsWith('berita-')) nama = 'berita';
+            if (!nama || nama !== 'kontak' && !bagian.some(b => b.id === nama)) nama = 'beranda';
+            bagian.forEach(b => b.hidden = (b.id || 'beranda') !== nama);
+            document.body.classList.toggle('bukan-beranda', nama !== 'beranda');
+            document.querySelectorAll('header nav a, #mobile-menu a').forEach(a => {
+                if (a.getAttribute('href') === '#' + nama) a.setAttribute('aria-current', 'page');
+                else a.removeAttribute('aria-current');
+            });
+            if (!location.hash.startsWith('#berita-') && !document.getElementById('news-modal').classList.contains('hidden')) closeNewsModalTanpaUbahAlamat();
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+        function closeNewsModalTanpaUbahAlamat() {
+            const m = document.getElementById('news-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+        window.addEventListener('hashchange', tampilkanHalaman);
+        window.addEventListener('load', () => window.scrollTo({ top: 0, behavior: 'instant' }));
+        tampilkanHalaman();
+
         // Klik foto: perbesar, lalu unduh
         const fotoDialog = document.getElementById('foto-dialog');
         document.addEventListener('click', e => {
@@ -1119,41 +1150,4 @@
             const r = area.getBoundingClientRect();
             return [cx - r.left - r.width / 2, cy - r.top - r.height / 2];
         };
-        const resetZoom = () => { jari.clear(); zoom(1); };
-        area.addEventListener('pointerdown', e => {
-            area.setPointerCapture(e.pointerId);
-            if (!jari.size) gerak = 0;
-            jari.set(e.pointerId, [e.clientX, e.clientY]);
-        });
-        area.addEventListener('pointermove', e => {
-            const lama = jari.get(e.pointerId);
-            if (!lama) return;
-            const sebelum = [...jari.values()];
-            jari.set(e.pointerId, [e.clientX, e.clientY]);
-            const sesudah = [...jari.values()];
-            const dx = e.clientX - lama[0], dy = e.clientY - lama[1];
-            gerak += Math.abs(dx) + Math.abs(dy);
-            if (sesudah.length === 1) { x += dx; y += dy; terapkan(); return; }
-            gerak = 99;
-            const jarak = p => Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]);
-            x += dx / 2; y += dy / 2;
-            zoom(skala * jarak(sesudah) / (jarak(sebelum) || 1), ...titik((sesudah[0][0] + sesudah[1][0]) / 2, (sesudah[0][1] + sesudah[1][1]) / 2));
-        });
-        area.addEventListener('pointerup', e => {
-            if (jari.delete(e.pointerId) && !jari.size && gerak < 8) zoom(skala > 1 ? 1 : 2.5, ...titik(e.clientX, e.clientY));
-        });
-        area.addEventListener('pointercancel', e => jari.delete(e.pointerId));
-        area.addEventListener('wheel', e => {
-            e.preventDefault();
-            zoom(skala * (e.deltaY < 0 ? 1.2 : 1 / 1.2), ...titik(e.clientX, e.clientY));
-        }, { passive: false });
-        document.querySelectorAll('#foto-zoom button').forEach(b => b.onclick = () => {
-            const f = Number(b.dataset.zoom);
-            zoom(f ? skala * f : 1);
-        });
-        fotoDialog.addEventListener('close', resetZoom);
-        fotoDialog.addEventListener('click', e => { if (e.target === fotoDialog) fotoDialog.close(); });
-        fotoDialog.addEventListener('keydown', e => e.stopPropagation());
-    </script>
-</body>
-</html>
+        const resetZoom =
