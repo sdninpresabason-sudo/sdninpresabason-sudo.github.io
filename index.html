@@ -72,7 +72,11 @@
         #lainnya > div { position:absolute; right:0; top:2rem; width:11rem; }
         #foto-dialog { margin:auto; border:0; border-radius:1rem; padding:.75rem; width:min(94vw,56rem); }
         #foto-dialog::backdrop { background:rgba(15,23,42,.85); }
-        #foto-dialog img { width:100%; max-height:72vh; object-fit:contain; }
+        #foto-area { overflow:hidden; touch-action:none; position:relative; border-radius:.5rem; }
+        #foto-dialog img { width:100%; max-height:72vh; object-fit:contain; user-select:none; -webkit-user-drag:none; cursor:zoom-in; }
+        #foto-dialog img.diperbesar { cursor:grab; }
+        #foto-zoom { display:flex; gap:.75rem; padding-top:.75rem; }
+        #foto-zoom button { flex:1; background:#f1f5f9; font-weight:700; padding:.5rem; border-radius:.75rem; cursor:pointer; }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased overflow-x-hidden">
@@ -1045,7 +1049,12 @@
         bukaDariLink();
     </script>
 <dialog id="foto-dialog" aria-label="Pratinjau foto">
-        <img alt="">
+        <div id="foto-area"><img alt="" draggable="false"></div>
+        <div id="foto-zoom">
+            <button type="button" data-zoom="0.6667" aria-label="Perkecil foto">−</button>
+            <button type="button" data-zoom="0">Ukuran awal</button>
+            <button type="button" data-zoom="1.5" aria-label="Perbesar foto">+</button>
+        </div>
         <div class="flex gap-3 pt-3">
             <a id="foto-unduh" class="flex-1 text-center bg-royalSD text-white font-bold py-3 rounded-xl">Unduh foto</a>
             <button type="button" class="flex-1 bg-slate-100 font-bold py-3 rounded-xl cursor-pointer" onclick="this.closest('dialog').close()">Tutup</button>
@@ -1083,8 +1092,66 @@
             const unduh = document.getElementById('foto-unduh');
             unduh.href = img.src;
             unduh.download = img.src.split('/').pop();
+            resetZoom();
             fotoDialog.showModal();
         });
+        // Zoom foto: cubit, ketuk, scroll mouse, geser, atau tombol
+        const area = document.getElementById('foto-area');
+        const foto = area.querySelector('img');
+        const jari = new Map();
+        let skala = 1, x = 0, y = 0, gerak = 0;
+        function terapkan() {
+            const bx = area.clientWidth * (skala - 1) / 2, by = area.clientHeight * (skala - 1) / 2;
+            x = Math.max(-bx, Math.min(bx, x));
+            y = Math.max(-by, Math.min(by, y));
+            foto.style.transform = `translate(${x}px, ${y}px) scale(${skala})`;
+            foto.classList.toggle('diperbesar', skala > 1);
+        }
+        // px, py = titik yang diperbesar, diukur dari tengah area
+        function zoom(baru, px = 0, py = 0) {
+            baru = Math.max(1, Math.min(5, baru));
+            x = px - (px - x) * baru / skala;
+            y = py - (py - y) * baru / skala;
+            skala = baru;
+            terapkan();
+        }
+        const titik = (cx, cy) => {
+            const r = area.getBoundingClientRect();
+            return [cx - r.left - r.width / 2, cy - r.top - r.height / 2];
+        };
+        const resetZoom = () => { jari.clear(); zoom(1); };
+        area.addEventListener('pointerdown', e => {
+            area.setPointerCapture(e.pointerId);
+            if (!jari.size) gerak = 0;
+            jari.set(e.pointerId, [e.clientX, e.clientY]);
+        });
+        area.addEventListener('pointermove', e => {
+            const lama = jari.get(e.pointerId);
+            if (!lama) return;
+            const sebelum = [...jari.values()];
+            jari.set(e.pointerId, [e.clientX, e.clientY]);
+            const sesudah = [...jari.values()];
+            const dx = e.clientX - lama[0], dy = e.clientY - lama[1];
+            gerak += Math.abs(dx) + Math.abs(dy);
+            if (sesudah.length === 1) { x += dx; y += dy; terapkan(); return; }
+            gerak = 99;
+            const jarak = p => Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]);
+            x += dx / 2; y += dy / 2;
+            zoom(skala * jarak(sesudah) / (jarak(sebelum) || 1), ...titik((sesudah[0][0] + sesudah[1][0]) / 2, (sesudah[0][1] + sesudah[1][1]) / 2));
+        });
+        area.addEventListener('pointerup', e => {
+            if (jari.delete(e.pointerId) && !jari.size && gerak < 8) zoom(skala > 1 ? 1 : 2.5, ...titik(e.clientX, e.clientY));
+        });
+        area.addEventListener('pointercancel', e => jari.delete(e.pointerId));
+        area.addEventListener('wheel', e => {
+            e.preventDefault();
+            zoom(skala * (e.deltaY < 0 ? 1.2 : 1 / 1.2), ...titik(e.clientX, e.clientY));
+        }, { passive: false });
+        document.querySelectorAll('#foto-zoom button').forEach(b => b.onclick = () => {
+            const f = Number(b.dataset.zoom);
+            zoom(f ? skala * f : 1);
+        });
+        fotoDialog.addEventListener('close', resetZoom);
         fotoDialog.addEventListener('click', e => { if (e.target === fotoDialog) fotoDialog.close(); });
         fotoDialog.addEventListener('keydown', e => e.stopPropagation());
     </script>
