@@ -850,9 +850,9 @@
                     </div>
                     <h3 data-f="title" class="font-display text-lg font-extrabold text-royalSD-dark group-hover:text-skyBrand transition-colors mb-2.5 leading-snug"></h3>
                     <p data-f="summary" class="text-sm text-slate-600 leading-relaxed mb-5 flex-1"></p>
-                    <button class="inline-flex items-center gap-1.5 text-sm font-extrabold text-skyBrand hover:text-royalSD transition-colors cursor-pointer">
+                    <a href="${linkBerita(i)}" class="inline-flex items-center gap-1.5 text-sm font-extrabold text-skyBrand hover:text-royalSD transition-colors">
                         Baca Selengkapnya <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                    </button>
+                    </a>
                 </div>`;
             card.querySelectorAll('[data-f]').forEach(el => el.textContent = item[el.dataset.f]);
             const img = card.querySelector('img');
@@ -1116,12 +1116,12 @@
         kartuBerita.forEach((kartu, i) => {
             const judul = kartu.querySelector('h3');
             const tautan = document.createElement('a');
-            tautan.href = '#' + slugBerita(i);
+            tautan.href = linkBerita(i);
             tautan.textContent = judul.textContent;
             judul.textContent = '';
             judul.append(tautan);
             kartu.classList.add('cursor-pointer');
-            kartu.onclick = e => { e.preventDefault(); openNewsModal(i); };
+            kartu.onclick = e => { if (e.target.closest('a')) return; openNewsModal(i); };
         });
 
         // Buka berita langsung dari link
