@@ -15,12 +15,12 @@ button:disabled{opacity:.5}
 </style>
 </head>
 <body>
-<h1>Unggah foto dan berita</h1>
+<h1>Admin SD Inpres Abason</h1>
 <form id="f">
 <label>Repositori <input id="repo" value="sdninpresabason-sudo/sdninpresabason-sudo.github.io" required></label>
 <label>Token GitHub <input id="token" type="password" required autocomplete="off"></label>
-<label>Jenis <select id="jenis"><option value="galeri">Foto galeri (3:2, bisa banyak)</option><option value="berita">Berita</option></select></label>
-<label>Foto <input id="foto" type="file" accept="image/*" multiple required></label>
+<label>Jenis <select id="jenis"><option value="galeri">Foto galeri (3:2, bisa banyak)</option><option value="berita">Berita</option><option value="perangkat">Perangkat Ajar</option><option value="aplikasi">Aplikasi</option></select></label>
+<label id="foto-label">Foto <input id="foto" type="file" accept="image/*" multiple required></label>
 <label>Judul <input id="judul" required maxlength="150"></label>
 <div id="khusus" hidden>
 <label>Kategori <select id="kategori"><option>Kegiatan</option><option>Prestasi</option><option>Pengumuman</option></select></label>
@@ -28,19 +28,31 @@ button:disabled{opacity:.5}
 <label>Ringkasan (satu kalimat) <input id="ringkas"></label>
 <label>Isi berita <textarea id="isi" rows="8"></textarea></label>
 </div>
-<button id="kirim">Unggah</button>
+<div id="resource-fields" hidden>
+<label>Penjelasan <textarea id="penjelasan" rows="5" maxlength="1000" placeholder="Jelaskan kegunaan atau isi materi/aplikasi"></textarea></label>
+<label>Tautan <input id="tautan" type="url" placeholder="https://..." autocomplete="url"></label>
+</div>
+<button id="kirim">Simpan</button>
 </form>
 <p id="status" role="status"></p>
 <script>
 const $ = id => document.getElementById(id);
 const SITUS = 'https://sdninpresabason-sudo.github.io/';
 $('jenis').onchange = () => {
-    const berita = $('jenis').value === 'berita';
+    const jenis = $('jenis').value;
+    const berita = jenis === 'berita';
+    const resource = jenis === 'perangkat' || jenis === 'aplikasi';
     $('khusus').hidden = !berita;
-    $('foto').multiple = !berita;
+    $('resource-fields').hidden = !resource;
+    $('foto-label').hidden = resource;
+    $('foto').required = !resource;
+    $('foto').multiple = jenis === 'galeri';
     $('foto').value = '';
     ['tanggal', 'ringkas', 'isi'].forEach(i => $(i).required = berita);
+    ['penjelasan', 'tautan'].forEach(i => $(i).required = resource);
+    $('kirim').textContent = resource ? 'Simpan' : 'Unggah';
 };
+$('jenis').onchange();
 
 async function api(path, data) {
     const r = await fetch(`https://api.github.com/repos/${$('repo').value.trim()}/contents/${path}`, {
@@ -72,12 +84,61 @@ async function olahFoto(file, galeri) {
 $('f').onsubmit = async e => {
     e.preventDefault();
     const status = t => $('status').textContent = t;
-    const berita = $('jenis').value === 'berita';
+    const jenis = $('jenis').value;
+    const berita = jenis === 'berita';
+    const resource = jenis === 'perangkat' || jenis === 'aplikasi';
     const judul = $('judul').value.trim();
     const slug = judul.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    if (!slug) return status('Judul harus berisi huruf atau angka.');
+    if (!slug && !resource) return status('Judul harus berisi huruf atau angka.');
     $('kirim').disabled = true;
     try {
+        if (resource) {
+            const penjelasan = $('penjelasan').value.trim();
+            const link = $('tautan').value.trim();
+            if (!penjelasan) throw new Error('Isi penjelasan terlebih dahulu.');
+            if (new URL(link).protocol !== 'https:') throw new Error('Tautan harus menggunakan https://.');
+
+            const nama = jenis === 'perangkat' ? 'perangkatData' : 'aplikasiData';
+            const lama = await api('tambahan.js');
+            const kode = dariBase64(lama.content);
+            const cocok = [...kode.matchAll(new RegExp(`const\\s+${nama}\\s*=\\s*\\[`, 'g'))].pop();
+            if (!cocok) throw new Error('Format data ' + nama + ' tidak dikenali.');
+            const dataLama = new Function(kode + '; return ' + nama + ';')();
+            if (!Array.isArray(dataLama)) throw new Error('Daftar ' + nama + ' tidak valid.');
+
+            const dataBaru = { judul, penjelasan, link };
+            const yangAda = dataLama.findIndex(x => x.judul.trim().toLowerCase() === judul.toLowerCase());
+            if (yangAda >= 0) dataLama[yangAda] = dataBaru;
+            else dataLama.push(dataBaru);
+            const awalArray = cocok.index + cocok[0].length - 1;
+            let kedalaman = 0, kutip = '', escape = false, akhirArray = -1;
+            for (let i = awalArray; i < kode.length; i++) {
+                const karakter = kode[i];
+                if (kutip) {
+                    if (escape) escape = false;
+                    else if (karakter === '\\') escape = true;
+                    else if (karakter === kutip) kutip = '';
+                } else if (karakter === '"' || karakter === "'" || karakter === '`') kutip = karakter;
+                else if (karakter === '[') kedalaman++;
+                else if (karakter === ']' && --kedalaman === 0) { akhirArray = i; break; }
+            }
+            if (akhirArray < 0) throw new Error('Batas daftar ' + nama + ' tidak ditemukan.');
+            const isiBaru = '[\n    ' + dataLama.map(x => JSON.stringify(x)).join(',\n    ') + ',\n]';
+            const baru = kode.slice(0, awalArray) + isiBaru + kode.slice(akhirArray + 1);
+            new Function(baru);
+            status('Menyimpan ' + (jenis === 'perangkat' ? 'Perangkat Ajar' : 'Aplikasi') + '...');
+            await api('tambahan.js', {
+                message: 'Tambah ' + (jenis === 'perangkat' ? 'Perangkat Ajar: ' : 'Aplikasi: ') + judul,
+                content: keBase64(baru),
+                sha: lama.sha
+            });
+            $('judul').value = '';
+            $('penjelasan').value = '';
+            $('tautan').value = '';
+            status('Berhasil disimpan. Website akan diperbarui dalam beberapa menit.');
+            return;
+        }
+
         status('Membaca data...');
         const berkas = berita ? 'berita.js' : 'galeri.js';
         const nama = berita ? 'newsData' : 'galeriData';
