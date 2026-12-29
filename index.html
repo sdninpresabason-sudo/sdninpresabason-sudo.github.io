@@ -1159,6 +1159,14 @@
         [['perangkat-grid', perangkatData], ['aplikasi-grid', aplikasiData]].forEach(([id, data]) => data.forEach(x => {
             const kartu = document.createElement('article');
             kartu.className = 'p-5 rounded-xl border border-slate-200 bg-white';
+            if (x.img) {
+                const img = document.createElement('img');
+                img.className = 'w-full aspect-video object-cover rounded-lg mb-4';
+                img.src = x.img;
+                img.alt = x.judul;
+                img.loading = 'lazy';
+                kartu.append(img);
+            }
             const judul = document.createElement('h3');
             judul.className = 'font-bold text-royalSD-dark';
             judul.textContent = x.judul;
