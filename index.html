@@ -811,6 +811,30 @@
             Prestasi: 'bg-sunGold text-slate-900',
             Pengumuman: 'bg-emerald-600 text-white'
         };
+        const cadanganFotoBerita = {
+            'foto/penerimaan-rapor.webp': 'foto/penerimaan-rapor.jpeg',
+            'foto/penyusunan-rkas-2027.webp': 'foto/penyusunan-rkas-2027.jpeg',
+            'foto/penerimaan-pip-2026.webp': 'foto/penerimaan-pip-2026.jpeg',
+            'foto/rapor-pendidikan-2026.webp': 'foto/rapor-pendidikan-2026.jpeg',
+            'foto/gotong-royong-pagar-2026.webp': 'foto/gotong-royong-pagar-2026.jpeg',
+            'foto/Regu_Gerak_jalan_Putri_2026.webp': 'foto/Regu_Gerak_jalan_Putri_2026.jpeg',
+            'foto/orangtua_siswa.webp': 'foto/orangtua_siswa.jpg',
+            'foto/syukuran-kelulusan-2026.webp': 'foto/syukuran-kelulusan-2026.jpeg',
+            'foto/logo.webp': 'foto/logo.png'
+        };
+        const pasangFotoBerita = (img, item) => {
+            img.onerror = () => {
+                const cadangan = cadanganFotoBerita[item.img];
+                if (cadangan && img.dataset.cadangan !== 'dipakai') {
+                    img.dataset.cadangan = 'dipakai';
+                    img.src = cadangan;
+                    return;
+                }
+                img.onerror = null;
+                img.src = 'https://placehold.co/600x400/0284c7/FFFFFF?text=Berita';
+            };
+            img.src = item.img;
+        };
         const newsGrid = document.getElementById('news-grid');
         newsData.forEach((item, i) => {
             const card = document.createElement('article');
@@ -833,9 +857,8 @@
             card.querySelectorAll('[data-f]').forEach(el => el.textContent = item[el.dataset.f]);
             const img = card.querySelector('img');
             img.alt = item.title;
-            img.onerror = () => { img.onerror = null; img.src = 'https://placehold.co/600x400/0284c7/FFFFFF?text=Berita'; };
             img.loading = 'lazy';
-            img.src = item.img;
+            pasangFotoBerita(img, item);
             if (item.img.endsWith('logo.png')) img.classList.replace('object-cover', 'object-contain');
             card.querySelector('button').onclick = () => openNewsModal(i);
             newsGrid.appendChild(card);
@@ -1066,8 +1089,9 @@
             salin.onclick = () => navigator.clipboard.writeText(linkBerita(index))
                 .then(() => salin.textContent = 'Link tersalin')
                 .catch(() => prompt('Salin link ini:', linkBerita(index)));
-            document.getElementById('news-modal-img').src = item.img;
-            document.getElementById('news-modal-img').style.objectFit = item.img.endsWith('logo.png') ? 'contain' : 'cover';
+            const modalImg = document.getElementById('news-modal-img');
+            pasangFotoBerita(modalImg, item);
+            modalImg.style.objectFit = item.img.endsWith('logo.png') ? 'contain' : 'cover';
             document.getElementById('news-modal-cat').textContent = item.category;
             document.getElementById('news-modal-date').textContent = item.date;
             document.getElementById('news-modal-title').textContent = item.title;
