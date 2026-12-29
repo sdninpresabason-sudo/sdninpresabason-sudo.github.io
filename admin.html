@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin SD Inpres Abason</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:32rem;margin:auto;padding:1rem;background:#f8fafc;color:#1e293b}
+label{display:block;font-weight:600;margin-top:.8rem}
+input,select,textarea,button{width:100%;box-sizing:border-box;font:inherit;padding:.7rem;margin-top:.3rem;border:1px solid #cbd5e1;border-radius:.6rem}
+button{background:#1e3a8a;color:#fff;font-weight:700;margin-top:1.2rem;cursor:pointer}
+button:disabled{opacity:.5}
+#status{font-weight:600;white-space:pre-line}
+</style>
+</head>
+<body>
+<h1>Admin SD Inpres Abason</h1>
+<form id="f">
+<label>Repositori <input id="repo" value="sdninpresabason-sudo/sdninpresabason-sudo.github.io" required></label>
+<label>Token GitHub <input id="token" type="password" required autocomplete="off"></label>
+<label>Jenis <select id="jenis"><option value="galeri">Foto galeri (3:2, bisa banyak)</option><option value="berita">Berita</option><option value="perangkat">Perangkat Ajar</option><option value="aplikasi">Aplikasi</option></select></label>
+<label id="foto-label">Foto <input id="foto" type="file" accept="image/*" multiple required></label>
+<label>Judul <input id="judul" required maxlength="150"></label>
+<div id="khusus" hidden>
+<label>Kategori <select id="kategori"><option>Kegiatan</option><option>Prestasi</option><option>Pengumuman</option></select></label>
+<label>Tanggal <input id="tanggal" type="date"></label>
+<label>Ringkasan (satu kalimat) <input id="ringkas"></label>
+<label>Isi berita <textarea id="isi" rows="8"></textarea></label>
+</div>
+<div id="resource-fields" hidden>
+<label>Penjelasan <textarea id="penjelasan" rows="5" maxlength="1000" placeholder="Jelaskan kegunaan atau isi materi/aplikasi"></textarea></label>
+<label>Tautan <input id="tautan" type="url" placeholder="https://..." autocomplete="url"></label>
+</div>
+<button id="kirim">Simpan</button>
+</form>
+<p id="status" role="status"></p>
+<script>
+const $ = id => document.getElementById(id);
+const SITUS = 'https://sdninpresabason-sudo.github.io/';
+$('jenis').onchange = () => {
+    const jenis = $('jenis').value;
+    const berita = jenis === 'berita';
+    const resource = jenis === 'perangkat' || jenis === 'aplikasi';
+    $('khusus').hidden = !berita;
+    $('resource-fields').hidden = !resource;
+    $('foto-label').hidden = resource;
+    $('foto').required = !resource;
+    $('foto').multiple = jenis === 'galeri';
+    $('foto').value = '';
+    ['tanggal', 'ringkas', 'isi'].forEach(i => $(i).required = berita);
+    ['penjelasan', 'tautan'].forEach(i => $(i).required = resource);
+    $('kirim').textContent = resource ? 'Simpan' : 'Unggah';
+};
+$('jenis').onchange();
+
+async function api(path, data) {
+    const r = await fetch(`https://api.github.com/repos/${$('repo').value.trim()}/contents/${path}`, {
+        method: data ? 'PUT' : 'GET',
+        cache: 'no-store',
+        headers: { Authorization: 'Bearer ' + $('token').value.trim(), Accept: 'application/vnd.github+json' },
+        body: data && JSON.stringify(data)
+    });
+    if (!r.ok) throw new Error(`GitHub menolak (${r.status}) pada ${path}. Periksa token dan nama repositori.`);
+    return r.json();
+}
+const keBase64 = teks => btoa(Array.from(new TextEncoder().encode(teks), b => String.fromCharCode(b)).join(''));
+const dariBase64 = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g, '')), c => c.charCodeAt(0)));
+const aman = t => t.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// Kecilkan foto; untuk galeri dipotong tengah menjadi 3:2
+async function olahFoto(file, galeri) {
+    const g = await createImageBitmap(file);
+    let w = g.width, h = g.height;
+    if (galeri) { if (w / h > 1.5) w = h * 1.5; else h = w / 1.5; }
+    const skala = Math.min(1, 1200 / w);
+    const c = document.createElement('canvas');
+    c.width = Math.round(w * skala);
+    c.height = Math.round(h * skala);
+    c.getContext('2d').drawImage(g, (g.width - w) / 2, (g.height - h) / 2, w, h, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.82).split(',')[1];
+}
+
+$('f').onsubmit = async e => {
+    e.preventDefault();
+    const status = t => $('status').textContent = t;
+    const jenis = $('jenis').value;
+    const berita = jenis === 'berita';
+    const resource = jenis === 'perangkat' || jenis === 'aplikasi';
+    const judul = $('judul').value.trim();
+    const slug = judul.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    if (!slug && !resource) return status('Judul harus berisi huruf atau angka.');
+    $('kirim').disabled = true;
+    try {
+        if (resource) {
+            const penjelasan = $('penjelasan').value.trim();
+            const link = $('tautan').value.trim();
+            if (!penjelasan) throw new Error('Isi penjelasan terlebih dahulu.');
+            if (new URL(link).protocol !== 'https:') throw new Error('Tautan harus menggunakan https://.');
+
+            const nama = jenis === 'perangkat' ? 'perangkatData' : 'aplikasiData';
+            const lama = await api('tambahan.js');
+            const kode = dariBase64(lama.content);
+            const cocok = [...kode.matchAll(new RegExp(`const\\s+${nama}\\s*=\\s*\\[`, 'g'))].pop();
+            if (!cocok) throw new Error('Format data ' + nama + ' tidak dikenali.');
+            const dataLama = new Function(kode + '; return ' + nama + ';')();
+            if (!Array.isArray(dataLama)) throw new Error('Daftar ' + nama + ' tidak valid.');
+
+            const dataBaru = { judul, penjelasan, link };
+            const yangAda = dataLama.findIndex(x => x.judul.trim().toLowerCase() === judul.toLowerCase());
+            if (yangAda >= 0) dataLama[yangAda] = dataBaru;
+            else dataLama.push(dataBaru);
+            const awalArray = cocok.index + cocok[0].length - 1;
+            let kedalaman = 0, kutip = '', escape = false, akhirArray = -1;
+            for (let i = awalArray; i < kode.length; i++) {
+                const karakter = kode[i];
+                if (kutip) {
+                    if (escape) escape = false;
+                    else if (karakter === '\\') escape = true;
+                    else if (karakter === kutip) kutip = '';
+                } else if (karakter === '"' || karakter === "'" || karakter === '`') kutip = karakter;
+                else if (karakter === '[') kedalaman++;
+                else if (karakter === ']' && --kedalaman === 0) { akhirArray = i; break; }
+            }
+            if (akhirArray < 0) throw new Error('Batas daftar ' + nama + ' tidak ditemukan.');
+            const isiBaru = '[\n    ' + dataLama.map(x => JSON.stringify(x)).join(',\n    ') + ',\n]';
+            const baru = kode.slice(0, awalArray) + isiBaru + kode.slice(akhirArray + 1);
+            new Function(baru);
+            status('Menyimpan ' + (jenis === 'perangkat' ? 'Perangkat Ajar' : 'Aplikasi') + '...');
+            await api('tambahan.js', {
+                message: 'Tambah ' + (jenis === 'perangkat' ? 'Perangkat Ajar: ' : 'Aplikasi: ') + judul,
+                content: keBase64(baru),
+                sha: lama.sha
+            });
+            $('judul').value = '';
+            $('penjelasan').value = '';
+            $('tautan').value = '';
+            status('Berhasil disimpan. Website akan diperbarui dalam beberapa menit.');
+            return;
+        }
+
+        status('Membaca data...');
+        const berkas = berita ? 'berita.js' : 'galeri.js';
+        const nama = berita ? 'newsData' : 'galeriData';
+        const buatSlug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        // Baca berkas; posisi sisip = kecocokan terakhir (komentar petunjuk juga menyebut baris ini)
+        const baca = async () => {
+            const lama = await api(berkas);
+            const kode = dariBase64(lama.content);
+            const cocok = [...kode.matchAll(new RegExp(`const\\s+${nama}\\s*=\\s*\\[`, 'g'))].pop();
+            if (!cocok) throw new Error('Format ' + berkas + ' tidak dikenali.');
+            return { sha: lama.sha, kode, posisi: cocok.index + cocok[0].length };
+        };
+        const awal = await baca();
+        if (berita && new Function(awal.kode + '; return newsData;')().some(x => buatSlug(x.title) === slug))
+            throw new Error('Judul berita ini sudah ada.');
+
+        const files = [...$('foto').files];
+        const daftar = [], gagal = [];
+        let data, img, salah;
+        for (const [i, file] of files.entries()) {
+            status(`Mengunggah foto ${i + 1} dari ${files.length}...`);
+            try {
+                img = `foto/${slug.slice(0, 50)}-${Date.now()}-${i + 1}.jpg`;
+                await api(img, { message: 'Tambah foto: ' + judul, content: await olahFoto(file, !berita) });
+                data = berita ? {
+                    category: $('kategori').value,
+                    date: new Date($('tanggal').value + 'T00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }),
+                    title: judul, img, summary: $('ringkas').value.trim(), body: $('isi').value.trim()
+                } : { img, judul };
+                daftar.push(data);
+            } catch (err) {
+                salah = err;
+                gagal.push(file.name);
+            }
+        }
+        if (!daftar.length) throw salah;
+
+        status('Memperbarui ' + berkas + '...');
+        const { sha, kode, posisi } = await baca();
+        const baru = kode.slice(0, posisi) + daftar.map(d => '\n    ' + JSON.stringify(d) + ',').join('') + kode.slice(posisi);
+        new Function(baru); // pastikan berkas tetap sah
+        await api(berkas, { message: 'Tambah: ' + judul, content: keBase64(baru), sha });
+
+        if (berita) {
+            status('Membuat halaman pratinjau...');
+            const halaman = `<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8">
+<title>${aman(judul)}</title>
+<meta property="og:type" content="article">
+<meta property="og:title" content="${aman(judul)}">
+<meta property="og:description" content="${aman(data.summary)}">
+<meta property="og:image" content="${SITUS + img}">
+<meta property="og:image:secure_url" content="${SITUS + img}">
+<meta property="og:url" content="${SITUS}berita/${slug}.html">
+<script>location.replace('../#berita-${slug}')<\/script>
+</head><body><a href="../#berita-${slug}">Baca berita</a></body></html>`;
+            await api(`berita/${slug}.html`, { message: 'Halaman berita: ' + judul, content: keBase64(halaman) });
+        }
+        ['foto', 'judul', 'ringkas', 'isi'].forEach(i => $(i).value = '');
+        status(`Berhasil: ${daftar.length} foto. Website diperbarui dalam beberapa menit.` + (gagal.length ? '\nGagal: ' + gagal.join(', ') : ''));
+    } catch (err) {
+        status('Gagal: ' + err.message);
+    } finally {
+        $('kirim').disabled = false;
+    }
+};
+</script>
+</body>
+</html>

@@ -16,6 +16,23 @@
 // },
 
 const newsData = [
+{
+        category: "Pengumuman",
+        date: "28 Desember 2026",
+        title: "Kabar Gembira: Tambahan Tunjangan Guru ASND Tahun Anggaran 2026 Sebesar Rp4,75 Triliun",
+        img: "foto/tambahan-tunjangan-guru-asnd-2026.jpeg",
+        summary: "Kementerian Keuangan resmi mengalokasikan tambahan anggaran sebesar Rp4,75 triliun untuk tunjangan guru ASND menjelang akhir tahun anggaran 2026.",
+        body: `ABASON – Menjelang penutupan tahun anggaran 2026, Kementerian Keuangan (Kemenkeu) membawa kabar baik bagi para tenaga pendidik di daerah. Pemerintah secara resmi mengalokasikan tambahan dana sebesar Rp4,75 triliun guna memperkuat anggaran tunjangan bagi guru Aparatur Sipil Negara Daerah (ASND). Berdasarkan keterangan resmi Direktorat Jenderal Perimbangan Keuangan (DJPK) pada 28 Desember 2026, langkah ini diambil untuk menjamin hak-hak finansial para guru dapat diterima secara tepat waktu sesuai kebutuhan masing-masing pemerintah daerah.
+
+Penambahan anggaran yang disalurkan melalui mekanisme Dana Alokasi Khusus (DAK) Nonfisik ini diperuntukkan bagi guru PNS maupun PPPK daerah dengan tiga skema utama:
+1. Tunjangan Profesi Guru (TPG): Hak sebesar satu kali gaji pokok bagi pendidik yang telah mengantongi sertifikat pendidik.
+2. Tambahan Penghasilan (Tamsil): Bantuan senilai Rp250.000 per bulan yang diberikan kepada guru yang belum tersertifikasi.
+3. Tunjangan Khusus Guru (TKG): Apresiasi setara satu kali gaji pokok bagi guru yang mengabdi di daerah dengan kondisi wilayah khusus.
+
+Untuk mendukung kelancaran kebijakan ini, pemerintah turut melakukan sejumlah penyesuaian aturan dan jadwal. Kemenkeu menerbitkan Keputusan Menteri Keuangan (KMK) Nomor 48/MK/PK/2026 sebagai landasan hukum terbaru, sekaligus menggantikan ketentuan sebelumnya yakni KMK Nomor 37/MK/PK/2026. Penambahan pagu dilakukan karena adanya peningkatan kebutuhan pembayaran menyusul pemutakhiran data pendidik oleh Kementerian Pendidikan Dasar dan Menengah (Kemendikdasmen).
+
+Selain itu, tenggat pengajuan rekomendasi penyaluran dari pihak kementerian pendidikan diperpanjang hingga 28 Desember 2026 pukul 17.00 WIB. Kebijakan ini memberi ruang agar proses validasi data di tingkat daerah dapat dirampungkan secara maksimal. Meski demikian, pencairan dana tetap mengacu pada rekomendasi resmi Kemendikdasmen, yang hanya diberikan kepada guru dengan status data valid pada sistem Dapodik dan Info GTK.`
+    },
     {
         category: "Kegiatan",
         date: "18 Desember 2026",
@@ -50,7 +67,7 @@ Salah satu prioritas utama dalam RKAS 2027 adalah Intervensi Rapor Pendidikan de
 
 Selain itu, anggaran juga dialokasikan untuk pelaksanaan kegiatan pembelajaran dan ekstrakurikuler sebesar Rp5.500.000, yang meliputi kegiatan Pramuka, lomba O2SN dan FLS3N, serta kegiatan HUT RI. Untuk pelaksanaan asesmen dan evaluasi pembelajaran dialokasikan sebesar Rp4.475.000, termasuk dukungan pelaksanaan Tes Kemampuan Akademik (TKA).
 
-Komponen lainnya meliputi pelaksanaan administrasi kegiatan sekolah sebesar Rp15.669.000, pembiayaan langganan daya dan jasa sebesar Rp9.014.000, pemeliharaan sarana dan prasarana sekolah sebesar Rp5.138.000, belanja cetak dan penggandaan sebesar Rp2.869.000, serta pengembangan profesi guru dan tenaga kependidikan melalui kegiatan KKG dan MKKS.
+Komponen lainnya meliputi pelaksanaan administrasi kegiatan sekolah sebesar Rp15.669.000, pembiayaan langganan daya dan jasa sebesar Rp9.014.000, pemeliharaan sarana dan prasarana sekolah sebesar Rp5.138.000, belanja cetak dan penggandaan sebesar Rp2.869.000, serta pengembangan profesi guru dan tenaga kependidikan melalui kegiatan KKG dan MKKS sebesar Rp400.000.
 
 Penyusunan RKAS ini mengacu pada komponen penggunaan Dana BOS Reguler sesuai Permendikdasmen Nomor 8 Tahun 2026, serta disusun berdasarkan kebutuhan nyata sekolah dan hasil refleksi Rapor Pendidikan, agar setiap rupiah yang dibelanjakan benar-benar berdampak pada peningkatan mutu pembelajaran murid.
 
@@ -77,6 +94,28 @@ Dalam kegiatan penyerahan tersebut, orang tua/wali murid tampak antusias dan ber
 Pihak sekolah mengingatkan kepada seluruh orang tua/wali penerima agar dana PIP yang diterima benar-benar dimanfaatkan untuk kebutuhan pendidikan anak, bukan untuk keperluan lain di luar kepentingan sekolah. Dengan bantuan ini, diharapkan tidak ada lagi siswa SD Inpres Abason yang terkendala biaya dalam mengikuti pembelajaran, sehingga mereka dapat belajar dengan lebih semangat dan berprestasi.
 
 Penyaluran Dana PIP Tahun Anggaran 2026 ini menjadi salah satu bentuk perhatian pemerintah terhadap pemerataan pendidikan, khususnya bagi anak-anak di Desa Abason, agar mereka memperoleh kesempatan yang sama untuk mengenyam pendidikan yang layak.`
+    },
+    {
+        category: "Kegiatan",
+        date: "19 November 2026",
+        title: "SD Inpres Abason Terima Bantuan SIMENULIS, 21 Paket untuk Siswa Kelas I dan II",
+        img: "foto/bantuan-simenulis-2026.jpeg",
+        summary: "SD Inpres Abason menerima Bantuan SIMENULIS Tahun Anggaran 2026 dari Kemendikdasmen sebanyak 21 paket buku dan alat tulis untuk murid kelas I dan kelas II.",
+        body: `ABASON – SD Inpres Abason menerima Bantuan Pemerintah Sarana Keterampilan Menulis Sekolah Dasar atau SIMENULIS Tahun Anggaran 2026 dari Kementerian Pendidikan Dasar dan Menengah (Kemendikdasmen). Bantuan tersebut diterima pada Kamis, 19 November 2026, sebanyak 21 paket yang diperuntukkan bagi murid kelas I dan kelas II.
+
+SIMENULIS adalah program Bantuan Pemerintah Sarana Keterampilan Menulis Sekolah Dasar Tahun Anggaran 2026 dari Kemendikdasmen yang menyediakan paket buku dan alat tulis untuk murid kelas I dan kelas II SD, atau Fase A pada mata pelajaran Bahasa Indonesia. Bantuan ini disalurkan secara transparan melalui Sistem Informasi Pengadaan di Sekolah (SIPLah), agar sekolah membelanjakan perlengkapan sesuai kebutuhan tanpa potongan.
+
+Sekolah penerima bantuan ini adalah sekolah yang terdata di Dapodik, merupakan penerima BOSP Reguler 2026, dan memiliki murid aktif kelas I dan/atau kelas II berdasarkan data cutoff 30 Juni 2026. Secara nasional, program SIMENULIS menyasar 147.743 SD negeri dan swasta di 38 provinsi dan 514 kabupaten/kota di seluruh Indonesia, termasuk SD Inpres Abason di Kabupaten Banggai Kepulauan.
+
+Setiap paket bantuan yang diterima murid berisi buku latihan menulis ukuran B5, yang terdiri dari buku bergaris dua sebanyak 3 buah, buku halus kasar atau bergaris tiga/lima sebanyak 3 buah, buku polos/gambar sebanyak 1 buah, dan buku kotak sedang sebanyak 1 buah.
+
+Selain buku, paket tersebut juga dilengkapi alat tulis pendukung berupa pensil grafit segitiga 2B sebanyak 3 buah, penghapus sebanyak 2 buah, rautan tertutup sebanyak 1 buah, penggaris 30 cm sebanyak 1 buah, serta pensil warna 12 warna sebanyak 1 set.
+
+Bantuan ini diharapkan dapat mendukung keterampilan menulis permulaan murid kelas I dan kelas II, mulai dari melatih memegang pensil dengan benar, menulis huruf dan angka mengikuti garis, hingga menuangkan gagasan melalui gambar dan tulisan sederhana.
+
+Dengan adanya paket buku dan alat tulis ini, orang tua murid juga terbantu karena tidak perlu lagi membeli perlengkapan menulis secara terpisah. Murid pun dapat belajar menulis dengan lebih semangat karena memiliki perlengkapan yang lengkap dan seragam.
+
+Pihak sekolah mengingatkan agar seluruh murid penerima menjaga dan memanfaatkan bantuan SIMENULIS ini dengan sebaik-baiknya untuk kegiatan belajar, baik di sekolah maupun di rumah, sehingga tujuan program untuk meningkatkan keterampilan menulis anak Indonesia sejak dini dapat tercapai.`
     },
     {
         category: "Prestasi",
@@ -142,12 +181,12 @@ Kepala SD Inpres Abason, Rohayati, S.Pd.SD., menyampaikan rasa bangga dan apresi
 
 "Capaian Juara I ini bukan sekadar piala, melainkan bukti bahwa kedisiplinan dan kerja keras anak-anak mampu membuahkan hasil terbaik. Semoga prestasi ini memotivasi seluruh siswa SD Inpres Abason untuk terus berprestasi, baik di bidang akademik maupun nonakademik," ujarnya usai penyerahan trofi kejuaraan.
 Keberhasilan Regu Gerak Jalan Putri SD Inpres Abason menjadi kado manis bagi keluarga besar sekolah dalam memaknai peringatan HUT ke-81 Kemerdekaan RI tahun ini.`
-    },
-    {
+ },
+ {
         category: "Kegiatan",
         date: "17 Juli 2026",
         title: "Sambut Tahun Ajaran Baru, SD Inpres Abason Gelar MPLS bagi Siswa Kelas I",
-        img: "foto/mpls-2026.jpg",
+        img: "foto/mpls-2026.jpeg",
         summary: "SD Inpres Abason menggelar Masa Pengenalan Lingkungan Sekolah (MPLS) bagi 10 siswa baru kelas I Tahun Ajaran 2026/2027 pada 13-17 Juli 2026, terdiri dari 4 siswa laki-laki dan 6 siswa perempuan.",
         body: `ABASON – SD Inpres Abason menggelar kegiatan Masa Pengenalan Lingkungan Sekolah (MPLS) bagi siswa baru kelas I Tahun Ajaran 2026/2027. Kegiatan ini dilaksanakan selama lima hari, mulai Senin, 13 Juli 2026 hingga Jumat, 17 Juli 2026, di lingkungan SD Inpres Abason, Desa Abason, Kecamatan Totikum, Kabupaten Banggai Kepulauan.
 
@@ -163,7 +202,7 @@ Orang tua murid turut hadir dan mendampingi putra-putrinya selama masa pengenala
 
 Pada hari terakhir, Jumat, 17 Juli 2026, kegiatan MPLS ditutup dengan foto bersama siswa baru kelas I beserta orang tua murid dan Kepala SD Inpres Abason, Ibu Rohayati, S.Pd.SD, di halaman sekolah. Para siswa tampak ceria mengenakan seragam merah putih lengkap dengan topi dan tanda pengenal peserta MPLS.
 
-Melalui kegiatan MPLS ini, siswa baru kelas I SD Inpres Abason diharapkan dapat memulai Tahun Ajaran 2026/2027 dengan semangat, percaya diri, dan siap mengikuti proses pembelajaran dengan baik.
+Melalui kegiatan MPLS ini, siswa baru kelas I SD Inpres Abason diharapkan dapat memulai Tahun Ajaran 2026/2027 dengan semangat, percaya diri, dan siap mengikuti proses pembelajaran dengan baik.`
     },
     {
         category: "Kegiatan",
