@@ -16,6 +16,23 @@
 // },
 
 const newsData = [
+{
+        category: "Berita",
+        date: "28 Desember 2026",
+        title: "Kabar Gembira: Tambahan Tunjangan Guru ASND Tahun Anggaran 2026 Sebesar Rp4,75 Triliun",
+        img: "foto/tambahan-tunjangan-guru-asnd-2026.jpeg",
+        summary: "Kementerian Keuangan resmi mengalokasikan tambahan anggaran sebesar Rp4,75 triliun untuk tunjangan guru ASND menjelang akhir tahun anggaran 2026.",
+        body: `ABASON – Menjelang penutupan tahun anggaran 2026, Kementerian Keuangan (Kemenkeu) membawa kabar baik bagi para tenaga pendidik di daerah. Pemerintah secara resmi mengalokasikan tambahan dana sebesar Rp4,75 triliun guna memperkuat anggaran tunjangan bagi guru Aparatur Sipil Negara Daerah (ASND). Berdasarkan keterangan resmi Direktorat Jenderal Perimbangan Keuangan (DJPK) pada 28 Desember 2026, langkah ini diambil untuk menjamin hak-hak finansial para guru dapat diterima secara tepat waktu sesuai kebutuhan masing-masing pemerintah daerah.
+
+Penambahan anggaran yang disalurkan melalui mekanisme Dana Alokasi Khusus (DAK) Nonfisik ini diperuntukkan bagi guru PNS maupun PPPK daerah dengan tiga skema utama:
+1. Tunjangan Profesi Guru (TPG): Hak sebesar satu kali gaji pokok bagi pendidik yang telah mengantongi sertifikat pendidik.
+2. Tambahan Penghasilan (Tamsil): Bantuan senilai Rp250.000 per bulan yang diberikan kepada guru yang belum tersertifikasi.
+3. Tunjangan Khusus Guru (TKG): Apresiasi setara satu kali gaji pokok bagi guru yang mengabdi di daerah dengan kondisi wilayah khusus.
+
+Untuk mendukung kelancaran kebijakan ini, pemerintah turut melakukan sejumlah penyesuaian aturan dan jadwal. Kemenkeu menerbitkan Keputusan Menteri Keuangan (KMK) Nomor 48/MK/PK/2026 sebagai landasan hukum terbaru, sekaligus menggantikan ketentuan sebelumnya yakni KMK Nomor 37/MK/PK/2026. Penambahan pagu dilakukan karena adanya peningkatan kebutuhan pembayaran menyusul pemutakhiran data pendidik oleh Kementerian Pendidikan Dasar dan Menengah (Kemendikdasmen).
+
+Selain itu, tenggat pengajuan rekomendasi penyaluran dari pihak kementerian pendidikan diperpanjang hingga 28 Desember 2026 pukul 17.00 WIB. Kebijakan ini memberi ruang agar proses validasi data di tingkat daerah dapat dirampungkan secara maksimal. Meski demikian, pencairan dana tetap mengacu pada rekomendasi resmi Kemendikdasmen, yang hanya diberikan kepada guru dengan status data valid pada sistem Dapodik dan Info GTK.`
+    },
     {
         category: "Kegiatan",
         date: "18 Desember 2026",
