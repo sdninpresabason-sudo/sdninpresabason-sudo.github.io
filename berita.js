@@ -17,7 +17,7 @@
 
 const newsData = [
 {
-        category: "Berita",
+        category: "Pengumuman",
         date: "28 Desember 2026",
         title: "Kabar Gembira: Tambahan Tunjangan Guru ASND Tahun Anggaran 2026 Sebesar Rp4,75 Triliun",
         img: "foto/tambahan-tunjangan-guru-asnd-2026.jpeg",
