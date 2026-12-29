@@ -1078,11 +1078,33 @@
             document.getElementById('sarpras-grid').append(f);
         });
         [['perangkat-grid', perangkatData], ['aplikasi-grid', aplikasiData]].forEach(([id, data]) => data.forEach(x => {
-            const a = document.createElement(x.link ? 'a' : 'div');
-            a.className = 'block p-4 rounded-xl border border-slate-200 bg-white font-semibold';
-            a.textContent = x.link ? x.judul : x.judul + ' (belum tersedia)';
-            if (x.link) { a.href = x.link; a.target = '_blank'; a.rel = 'noopener'; }
-            document.getElementById(id).append(a);
+            const kartu = document.createElement('article');
+            kartu.className = 'p-5 rounded-xl border border-slate-200 bg-white';
+            const judul = document.createElement('h3');
+            judul.className = 'font-bold text-royalSD-dark';
+            judul.textContent = x.judul;
+            kartu.append(judul);
+            if (x.penjelasan) {
+                const penjelasan = document.createElement('p');
+                penjelasan.className = 'mt-2 text-sm leading-relaxed text-slate-600';
+                penjelasan.textContent = x.penjelasan;
+                kartu.append(penjelasan);
+            }
+            if (x.link) {
+                const tautan = document.createElement('a');
+                tautan.className = 'inline-block mt-3 font-semibold text-skyBrand hover:underline';
+                tautan.href = x.link;
+                tautan.target = '_blank';
+                tautan.rel = 'noopener';
+                tautan.textContent = 'Buka tautan';
+                kartu.append(tautan);
+            } else {
+                const status = document.createElement('p');
+                status.className = 'mt-2 text-sm text-slate-500';
+                status.textContent = 'Tautan belum tersedia.';
+                kartu.append(status);
+            }
+            document.getElementById(id).append(kartu);
         }));
 
         // Setiap menu tampil sebagai satu halaman sendiri
